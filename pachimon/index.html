@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <!-- 検索エンジンのインデックス登録・リンク追跡をブロック -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
     <title>パチモンカード公式サイト｜放課後バトルワールド！</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -77,35 +79,59 @@
             }
         };
 
+        // 5すくみ属性判定
+        const FIVE_ATTR_CYCLE = ['ゲーム', '怪物', '学校', '動物', 'アニメビデオ'];
+
+        window.mapToFiveAttributeSync = function(rawType, rawName) {
+            const t = String(rawType || '').trim();
+            if (FIVE_ATTR_CYCLE.includes(t)) return t;
+            const combined = `${t} ${String(rawName || '')}`;
+            if (/ゲーム|RPG|コントローラ|ドット|バグ|画面|対戦|アーケード/i.test(combined)) return 'ゲーム';
+            if (/怪物|モンスター|竜|ドラゴン|ザウルス|恐竜|魔王|鬼|ゴーレム|スライム|妖怪|怪獣/i.test(combined)) return '怪物';
+            if (/学校|教室|先生|生徒|黒板|鉛筆|消しゴム|給食|テスト|宿題|チャイム|文具|部活/i.test(combined)) return '学校';
+            if (/動物|犬|猫|鳥|熊|狼|狐|兎|魚|虫|ライオン|トラ|パンダ|ペンギン/i.test(combined)) return '動物';
+            if (/アニメ|ビデオ|映画|映像|テレビ|放送|ドラマ|動画|漫画/i.test(combined)) return 'アニメビデオ';
+            let hash = 0;
+            for (let i = 0; i < combined.length; i++) {
+                hash = (hash * 31 + combined.charCodeAt(i)) >>> 0;
+            }
+            return FIVE_ATTR_CYCLE[hash % FIVE_ATTR_CYCLE.length];
+        };
+
         // タイプ別の鮮やかなコミック配色
-        window.getTypeThemeSync = function(typeStr) {
+        window.getTypeThemeSync = function(typeStr, nameStr = '') {
             const t = String(typeStr || '');
-            if (t.includes('覇王') || t.includes('恐竜') || t.includes('竜')) {
+            const fiveAttr = window.mapToFiveAttributeSync(t, nameStr);
+            if (t.includes('覇王') || t.includes('恐竜') || t.includes('竜') || fiveAttr === '動物') {
                 return {
+                    fiveAttr,
                     badge: 'bg-amber-400 text-slate-950',
                     headerBg: 'bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500',
                     cardBg: 'bg-gradient-to-b from-amber-50 to-orange-100',
                     artBg: 'bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950'
                 };
             }
-            if (t.includes('水') || t.includes('氷') || t.includes('甘味')) {
+            if (t.includes('水') || t.includes('氷') || t.includes('甘味') || fiveAttr === 'アニメビデオ') {
                 return {
+                    fiveAttr,
                     badge: 'bg-cyan-300 text-slate-950',
                     headerBg: 'bg-gradient-to-r from-cyan-400 to-blue-500',
                     cardBg: 'bg-gradient-to-b from-cyan-50 to-sky-100',
                     artBg: 'bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600'
                 };
             }
-            if (t.includes('木') || t.includes('森') || t.includes('自然') || t.includes('文具')) {
+            if (t.includes('木') || t.includes('森') || t.includes('自然') || t.includes('文具') || fiveAttr === '学校') {
                 return {
+                    fiveAttr,
                     badge: 'bg-lime-300 text-slate-950',
                     headerBg: 'bg-gradient-to-r from-emerald-400 to-teal-500',
                     cardBg: 'bg-gradient-to-b from-emerald-50 to-lime-100',
                     artBg: 'bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600'
                 };
             }
-            if (t.includes('炎') || t.includes('爆') || t.includes('雷')) {
+            if (t.includes('炎') || t.includes('爆') || t.includes('雷') || fiveAttr === '怪物') {
                 return {
+                    fiveAttr,
                     badge: 'bg-rose-500 text-white',
                     headerBg: 'bg-gradient-to-r from-rose-500 to-amber-500',
                     cardBg: 'bg-gradient-to-b from-rose-50 to-amber-100',
@@ -113,6 +139,7 @@
                 };
             }
             return {
+                fiveAttr,
                 badge: 'bg-fuchsia-400 text-slate-950',
                 headerBg: 'bg-gradient-to-r from-violet-500 to-fuchsia-500',
                 cardBg: 'bg-gradient-to-b from-violet-50 to-fuchsia-100',
@@ -146,19 +173,27 @@
         // カード拡大プレビューモーダル
         window.openCardDetail = function(cardId) {
             const st = window.__PACHIMON_STATE__;
-            if (!st || !st.cards) return;
-            const card = st.cards.find(c => c.id === cardId);
+            if (!st) return;
+            const card = (st.cards && st.cards.find(c => c.id === cardId)) ||
+                         (st.onlineCards && st.onlineCards.find(c => c.id === cardId));
             if (!card) return;
 
-            const isHolo = card.isHolo || card.rarity === 'SSR';
-            const theme = window.getTypeThemeSync(card.type);
             const powerVal = card.power !== undefined ? card.power : (card.atk || 1000);
+            const isHolo = Boolean(card.isHolo || card.rarity === 'SSR' || Number(powerVal) > 9000);
+            const theme = window.getTypeThemeSync(card.type || card.attr, card.name);
             const descVal = card.desc || [card.skill, card.flavor].filter(Boolean).join('\n');
+
+            let originTag = '';
+            if (card.isExclusive) {
+                originTag = `<span class="bg-gradient-to-r from-amber-400 to-rose-500 text-white border-2 border-slate-950 px-2.5 py-0.5 rounded-full text-xs font-black">専用カード</span>`;
+            } else if (card.isOnlineAdded) {
+                originTag = `<span class="bg-sky-500 text-white border-2 border-slate-950 px-2.5 py-0.5 rounded-full text-xs font-black">online追加カード</span>`;
+            }
 
             let visualHtml = '';
             if (card.imageUrl) {
-                visualHtml = `<img src="${card.imageUrl}" alt="${escapeHtmlSync(card.name)}" class="w-full h-full object-cover">`;
-            } else if (card.id === 'card-nagata') {
+                visualHtml = `<img src="${card.imageUrl}" alt="${escapeHtmlSync(card.name)}" onerror="this.onerror=null; this.outerHTML='<span class=\\'text-7xl sm:text-8xl\\'>${escapeHtmlSync(card.emoji || '👾')}</span>';" class="w-full h-full object-cover">`;
+            } else if (card.id === 'card-nagata' || card.name === '永田ザウルス') {
                 visualHtml = window.getNagataSvgHtml('w-44 h-44');
             } else {
                 visualHtml = `<span class="text-7xl sm:text-8xl drop-shadow-[0_6px_0_rgba(15,23,42,0.4)]">${escapeHtmlSync(card.emoji || '👾')}</span>`;
@@ -168,10 +203,13 @@
             if (!container) return;
             container.innerHTML = `
                 <div class="comic-box ${isHolo ? 'card-holo-rainbow' : theme.cardBg} rounded-[24px] p-4 sm:p-5">
-                    <div class="flex justify-between items-center gap-2 mb-3">
-                        <span class="${theme.badge} comic-pill px-3.5 py-1 text-xs sm:text-sm font-black">
-                            ${escapeHtmlSync(card.type)}
-                        </span>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${originTag}
+                            <span class="${theme.badge} comic-pill px-3.5 py-1 text-xs sm:text-sm font-black">
+                                ${escapeHtmlSync(card.type || card.attr || theme.fiveAttr)}
+                            </span>
+                        </div>
                         <div class="bg-slate-950 text-amber-300 font-arcade px-3.5 py-1 rounded-xl text-xl sm:text-2xl border-2 border-slate-950 shadow-[3px_3px_0_#f59e0b]">
                             ${escapeHtmlSync(String(powerVal))}
                         </div>
@@ -306,12 +344,6 @@
             color: #ffffff;
         }
 
-        /* ドット網点パターン */
-        .halftone-dots {
-            background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1.5px, transparent 1.5px);
-            background-size: 14px 14px;
-        }
-
         /* コミック＆アーケードの太フチ＋立体ハードシャドウ */
         .comic-box {
             border: 3.5px solid #0f172a;
@@ -442,24 +474,6 @@
             100% { transform: translateX(-50%); }
         }
 
-        /* パック揺れ・浮遊アニメーション */
-        @keyframes packWobble {
-            0%, 100% { transform: rotate(-2deg) translateY(0px); }
-            50% { transform: rotate(2deg) translateY(-8px); }
-        }
-        .animate-pack-wobble {
-            animation: packWobble 2.8s ease-in-out infinite;
-        }
-
-        @keyframes popBounce {
-            0% { transform: scale(0.6) rotate(-6deg); opacity: 0; }
-            70% { transform: scale(1.06) rotate(2deg); opacity: 1; }
-            100% { transform: scale(1) rotate(0deg); opacity: 1; }
-        }
-        .animate-pop-in {
-            animation: popBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
         /* ヒーローセクション専用：回転サンバースト・浮遊・レーダーリング */
         @keyframes slowSpin {
             from { transform: rotate(0deg); }
@@ -529,13 +543,11 @@
 
     <!-- 背景デコレーションレイヤー（浮遊カード・星・幾何学模様） -->
     <div id="bg-art-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <!-- 左上の浮遊カードシルエット -->
         <div class="parallax-bg-item hidden sm:flex flex-col justify-between w-28 h-36 rounded-2xl bg-white/55 border-[3px] border-slate-950/20 p-2.5 absolute top-28 left-[3%] -rotate-12" data-speed="0.08">
             <div class="w-10 h-2.5 rounded-full bg-amber-400/50"></div>
             <div class="w-full h-16 rounded-xl bg-sky-300/35 flex items-center justify-center text-2xl opacity-60">⚡</div>
             <div class="w-16 h-2 rounded-full bg-slate-950/20 mx-auto"></div>
         </div>
-        <!-- 右中段の浮遊カードシルエット -->
         <div class="parallax-bg-item hidden md:flex flex-col justify-between w-32 h-40 rounded-2xl bg-white/50 border-[3px] border-slate-950/20 p-3 absolute top-[44%] right-[2.5%] rotate-12" data-speed="-0.06">
             <div class="flex justify-between">
                 <span class="w-10 h-2.5 rounded-full bg-rose-400/50"></span>
@@ -544,13 +556,11 @@
             <div class="w-full h-20 rounded-xl bg-amber-300/35 flex items-center justify-center text-3xl opacity-60">🦖</div>
             <div class="w-20 h-2 rounded-full bg-slate-950/20 mx-auto"></div>
         </div>
-        <!-- 左下部の浮遊カードシルエット -->
         <div class="parallax-bg-item hidden sm:flex flex-col justify-between w-24 h-32 rounded-2xl bg-white/50 border-[3px] border-slate-950/20 p-2 absolute bottom-24 left-[4%] rotate-6" data-speed="0.05">
             <div class="w-8 h-2 rounded-full bg-emerald-400/50"></div>
             <div class="w-full h-14 rounded-lg bg-emerald-300/35 flex items-center justify-center text-2xl opacity-60">🔥</div>
             <div class="w-14 h-2 rounded-full bg-slate-950/20 mx-auto"></div>
         </div>
-        <!-- きらめく4芒星＆幾何学アクセント -->
         <svg class="parallax-bg-item w-14 h-14 text-amber-400/75 absolute top-[22%] left-[12%]" data-speed="0.12" viewBox="0 0 64 64" fill="currentColor">
             <path d="M32 2 L39 25 L62 32 L39 39 L32 62 L25 39 L2 32 L25 25 Z" stroke="#0f172a" stroke-width="2.5"/>
         </svg>
@@ -591,7 +601,6 @@
     =========================================== -->
     <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
         <div class="max-w-6xl mx-auto bg-gradient-to-r from-white via-amber-50/95 to-sky-50/95 backdrop-blur-md comic-box rounded-2xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2 relative overflow-hidden">
-            <!-- ヘッダー背後の微細ドット模様 -->
             <div class="absolute inset-0 halftone-dots opacity-35 pointer-events-none"></div>
 
             <!-- ロゴ -->
@@ -609,7 +618,7 @@
                 </div>
             </a>
 
-            <!-- PC目次ナビゲーション（ステージ選択タブ仕様） -->
+            <!-- PC目次ナビゲーション -->
             <nav aria-label="ページ内目次" class="relative z-10 hidden lg:flex items-center gap-2 text-xs">
                 <a href="#cards" data-nav-target="cards" class="nav-stage-item">
                     <span class="nav-stage-num bg-slate-950 text-cyan-300 font-arcade text-[10px] px-1.5 py-0.5 rounded-md">01</span>
@@ -633,8 +642,11 @@
                 </a>
             </nav>
 
-            <!-- 右側アクション（管理者ログイン＋モバイル目次ボタン） -->
+            <!-- 右側アクション -->
             <div class="relative z-10 flex items-center gap-2 shrink-0">
+                <a href="online.html" class="hidden sm:inline-flex items-center bg-cyan-300 hover:bg-cyan-400 text-slate-950 border-2 border-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-[3px_3px_0_#0f172a] transition cursor-pointer">
+                    <i class="fa-solid fa-wifi text-rose-600 mr-1.5"></i>オンライン対戦
+                </a>
                 <button onclick="openLoginModal()" id="header-login-btn" class="hidden sm:inline-flex items-center bg-slate-950 hover:bg-rose-600 text-white border-2 border-slate-950 px-3.5 py-2 rounded-xl text-xs font-black shadow-[3px_3px_0_#facc15] transition cursor-pointer">
                     <i class="fa-solid fa-key text-amber-300 mr-1.5"></i>管理者
                 </button>
@@ -675,9 +687,14 @@
                     <span><i class="fa-solid fa-film text-purple-600 mr-1"></i>第1弾 公式PV</span>
                 </a>
             </div>
-            <button onclick="toggleMobileMenu(); openLoginModal();" class="w-full bg-slate-950 text-white py-3 rounded-xl text-center text-xs sm:text-sm font-black shadow-[3px_3px_0_#facc15] cursor-pointer">
-                <i class="fa-solid fa-key text-amber-300 mr-2"></i>管理者としてログイン
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+                <a href="online.html" class="bg-cyan-300 text-slate-950 border-2 border-slate-950 py-3 rounded-xl text-center text-xs sm:text-sm font-black shadow-[3px_3px_0_#0f172a]">
+                    <i class="fa-solid fa-wifi text-rose-600 mr-1.5"></i>オンライン対戦へ
+                </a>
+                <button onclick="toggleMobileMenu(); openLoginModal();" class="bg-slate-950 text-white py-3 rounded-xl text-center text-xs sm:text-sm font-black shadow-[3px_3px_0_#facc15] cursor-pointer">
+                    <i class="fa-solid fa-key text-amber-300 mr-1.5"></i>管理者ログイン
+                </button>
+            </div>
         </div>
     </header>
 
@@ -685,7 +702,6 @@
          HERO: ダイナミックTCGキービジュアル＆アリーナオープニング
     =========================================== -->
     <section class="pt-6 pb-16 sm:pt-12 sm:pb-24 px-4 relative overflow-hidden">
-        <!-- 背後の斜めカラーバンド＆スピードストライプ装飾 -->
         <div class="absolute inset-0 hero-speed-bg opacity-60 pointer-events-none"></div>
         <div class="absolute -top-24 -right-24 w-[420px] h-[420px] sm:w-[580px] sm:h-[580px] rounded-full bg-gradient-to-tr from-amber-300/60 via-rose-400/40 to-cyan-300/60 blur-2xl pointer-events-none"></div>
         <div class="hidden lg:block absolute top-1/2 -right-20 -translate-y-1/2 w-[540px] h-[540px] pointer-events-none opacity-35">
@@ -702,7 +718,6 @@
 
                 <!-- 左7カラム：ネオ・コミック×TCGタイポグラフィ＆スペックバッジ -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <!-- シャープなトップタグバー -->
                     <div class="inline-flex items-center gap-2.5 bg-slate-950 text-white px-4 py-1.5 rounded-xl border-2 border-slate-950 shadow-[4px_4px_0_#38bdf8] -rotate-1">
                         <span class="w-2.5 h-2.5 rounded-full bg-lime-400 animate-ping"></span>
                         <span class="font-arcade text-[11px] sm:text-xs tracking-widest text-amber-300">VOL.01 NOW ON PLAY</span>
@@ -710,7 +725,6 @@
                         <span class="text-xs font-black">学校発オリジナルTCG公式</span>
                     </div>
 
-                    <!-- 立体レイヤード・メインタイトル -->
                     <div class="space-y-2">
                         <div class="inline-block bg-cyan-300 text-slate-950 border-[3px] border-slate-950 px-3.5 py-1 rounded-lg font-display text-sm sm:text-lg shadow-[3px_3px_0_#0f172a] rotate-1">
                             チャイムが鳴ったらバトル開始!!
@@ -728,21 +742,20 @@
                         </h1>
                     </div>
 
-                    <!-- 軽快なリードコピー（重たい白箱を廃止し左アクセントバー構成へ） -->
                     <p class="font-comic text-slate-800 text-sm sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed lg:border-l-[5px] lg:border-rose-500 lg:pl-4">
                         休み時間の机の上から生まれた完全オリジナルカードゲーム<strong class="text-rose-600">『パチモンカード』</strong>公式サイト！<br class="hidden sm:inline">
-                        圧倒的パワー9999の切り札<strong class="bg-amber-300 px-1.5 py-0.5 rounded border border-slate-950 text-slate-950 mx-0.5">永田ザウルス</strong>を召喚し、ライバルたちを蹴散らせ！
+                        圧倒的パワー9999の切り札<strong class="bg-amber-300 px-1.5 py-0.5 rounded border border-slate-950 text-slate-950 mx-0.5">永田ザウルス</strong>や5すくみ属性を駆使し、ライバルたちを蹴散らせ！
                     </p>
 
                     <!-- 3つのゲーム特徴ミニバッジ -->
                     <div class="flex flex-wrap justify-center lg:justify-start gap-2.5 text-xs sm:text-sm font-black">
                         <div class="bg-white border-[2.5px] border-slate-950 rounded-xl px-3.5 py-2 shadow-[3px_3px_0_#0f172a] flex items-center gap-2">
                             <span class="text-base">🃏</span>
-                            <span>20枚デッキ構築</span>
+                            <span>最大7枚・合計戦闘力25000以下</span>
                         </div>
                         <div class="bg-white border-[2.5px] border-slate-950 rounded-xl px-3.5 py-2 shadow-[3px_3px_0_#0f172a] flex items-center gap-2">
                             <span class="text-base">⚡</span>
-                            <span>1戦3分の超速決着</span>
+                            <span>5すくみ同時めくりバトル</span>
                         </div>
                         <div class="bg-white border-[2.5px] border-slate-950 rounded-xl px-3.5 py-2 shadow-[3px_3px_0_#0f172a] flex items-center gap-2">
                             <span class="text-base">🦖</span>
@@ -755,8 +768,8 @@
                         <a href="#cards" class="btn-arcade-yellow w-full sm:w-auto justify-center font-display text-base sm:text-lg px-7 py-4 rounded-2xl flex items-center gap-2.5 cursor-pointer">
                             <i class="fa-solid fa-layer-group text-rose-600"></i> カード図鑑を見る
                         </a>
-                        <a href="#howto" class="btn-arcade-cyan w-full sm:w-auto justify-center font-display text-base sm:text-lg px-7 py-4 rounded-2xl flex items-center gap-2.5 cursor-pointer">
-                            <i class="fa-solid fa-book-open"></i> 3コマ遊び方
+                        <a href="online.html" class="btn-arcade-cyan w-full sm:w-auto justify-center font-display text-base sm:text-lg px-7 py-4 rounded-2xl flex items-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-wifi"></i> オンライン対戦へ！
                         </a>
                         <a href="#movie" class="bg-slate-950 hover:bg-slate-800 text-white border-[3.5px] border-slate-950 shadow-[5px_5px_0_#f43f5e] w-full sm:w-auto justify-center font-display text-base sm:text-lg px-6 py-4 rounded-2xl flex items-center gap-2 transition cursor-pointer">
                             <i class="fa-solid fa-circle-play text-amber-300"></i> 公式PV
@@ -767,14 +780,12 @@
                 <!-- 右5カラム：扇状カードディスプレイ＋爆発ステッカー付きキービジュアル -->
                 <div class="lg:col-span-5 flex flex-col items-center pt-4 lg:pt-0">
                     <div class="relative card-perspective animate-hero-float">
-                        <!-- 背後の回転する放射光背 -->
                         <div class="absolute -inset-8 sm:-inset-10 flex items-center justify-center pointer-events-none z-0">
                             <svg viewBox="0 0 200 200" class="w-full h-full animate-spin-reverse-slow opacity-80">
                                 <polygon points="100,4 114,42 152,18 144,58 186,54 162,88 198,104 160,120 186,154 144,148 152,188 114,164 100,198 86,164 48,188 56,148 14,154 40,120 2,104 40,88 14,54 56,58 48,18 86,42" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
                             </svg>
                         </div>
 
-                        <!-- 背後に扇状に広がるサブカード（左・右チラ見せでTCGキービジュアル感を演出） -->
                         <div class="hidden sm:flex flex-col justify-between w-56 h-72 rounded-[20px] bg-gradient-to-b from-cyan-200 to-sky-300 border-[3px] border-slate-950 shadow-[4px_4px_0_#0f172a] p-3 absolute -left-14 top-8 -rotate-12 z-0 pointer-events-none opacity-95">
                             <div class="flex justify-between items-center">
                                 <span class="bg-cyan-400 border border-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">甘味・水棲</span>
@@ -793,7 +804,6 @@
                             <div class="font-display text-xs text-center text-slate-950">黒板消しゴーレム</div>
                         </div>
 
-                        <!-- ギザギザ爆発型「切り札降臨」ステッカー -->
                         <div class="absolute -top-6 -left-4 sm:-left-8 z-20 w-24 h-24 flex items-center justify-center -rotate-12 pointer-events-none">
                             <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[3px_3px_0_#0f172a]">
                                 <polygon points="60,4 74,24 98,16 96,42 118,54 100,72 112,96 86,96 80,118 60,102 40,118 34,96 8,96 20,72 2,54 24,42 22,16 46,24" fill="#f43f5e" stroke="#0f172a" stroke-width="4"/>
@@ -801,7 +811,6 @@
                             <span class="absolute font-display text-white text-[11px] leading-tight text-center">最強の<br>切り札!!</span>
                         </div>
 
-                        <!-- 浮かぶ雷＆星バッジ -->
                         <div class="absolute -bottom-4 -right-3 sm:-right-6 z-20 bg-slate-950 text-amber-300 font-arcade text-xs sm:text-sm px-4 py-1.5 rounded-xl border-[3px] border-amber-300 shadow-[4px_4px_0_#0f172a] rotate-6">
                             ★ ACE CARD ★
                         </div>
@@ -864,12 +873,12 @@
             <div class="marquee-content">
                 <span class="mx-6 text-cyan-300">★ PACHIMON CARD OFFICIAL PORTAL</span>
                 <span class="mx-6">🦖 切り札「永田ザウルス（9999）」第1弾に堂々降臨！</span>
-                <span class="mx-6 text-rose-400">🔥 20枚デッキで休み時間の頂点を目指せ！</span>
-                <span class="mx-6">📢 新カード情報・ルール改定・開発秘話を随時更新中！</span>
+                <span class="mx-6 text-rose-400">🔥 最大7枚・合計戦闘力25000以下デッキ＆5すくみバトル！</span>
+                <span class="mx-6">📢 新カード情報・オンライン追加カード・開発秘話を随時更新中！</span>
                 <span class="mx-6 text-cyan-300">★ PACHIMON CARD OFFICIAL PORTAL</span>
                 <span class="mx-6">🦖 切り札「永田ザウルス（9999）」第1弾に堂々降臨！</span>
-                <span class="mx-6 text-rose-400">🔥 20枚デッキで休み時間の頂点を目指せ！</span>
-                <span class="mx-6">📢 新カード情報・ルール改定・開発秘話を随時更新中！</span>
+                <span class="mx-6 text-rose-400">🔥 最大7枚・合計戦闘力25000以下デッキ＆5すくみバトル！</span>
+                <span class="mx-6">📢 新カード情報・オンライン追加カード・開発秘話を随時更新中！</span>
             </div>
         </div>
     </div>
@@ -878,7 +887,6 @@
          STAGE 01: パチモンカード図鑑（コレクション・バインダー）
     =========================================== -->
     <section id="cards" class="reveal-pop scroll-mt-24 py-14 sm:py-20 px-4 section-cards-bg border-b-4 border-slate-950 relative z-10 overflow-hidden">
-        <!-- 背景の巨大透かし英字 -->
         <div class="hidden md:block absolute -right-6 top-6 font-arcade text-8xl text-slate-950/[0.04] select-none pointer-events-none">
             COLLECTION
         </div>
@@ -915,6 +923,25 @@
             </div>
 
             <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+            <!-- online.html で追加されたカード（online追加カード）セクション -->
+            <div id="online-cards-section" class="hidden mt-14 pt-10 border-t-4 border-dashed border-slate-950/30">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="inline-block bg-sky-400 text-slate-950 comic-pill px-3.5 py-0.5 text-xs font-arcade mb-1.5">
+                            ONLINE EXCLUSIVE // PACHIMON ONLINE
+                        </span>
+                        <div class="flex items-center gap-3">
+                            <h3 class="font-display text-xl sm:text-3xl text-slate-950">online追加カード</h3>
+                            <span id="online-cards-count-badge" class="bg-slate-950 text-cyan-300 font-arcade text-xs sm:text-sm px-3 py-1 rounded-full">0 CARDS</span>
+                        </div>
+                    </div>
+                    <a href="online.html" class="btn-arcade-cyan font-black px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer">
+                        <i class="fa-solid fa-gamepad mr-1.5"></i>オンライン版で遊ぶ
+                    </a>
+                </div>
+                <div id="online-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+            </div>
         </div>
     </section>
 
@@ -955,7 +982,6 @@
 
             <!-- 左6カラム：教室の黒板風「お知らせ一覧」 -->
             <div id="news" class="scroll-mt-28 lg:col-span-6 chalkboard-bg comic-box rounded-3xl p-5 sm:p-7 text-white relative">
-                <!-- 黒板のチョーク置き風アクセント -->
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b-2 border-white/20">
                     <div class="flex items-center gap-2.5">
                         <span class="text-2xl">📢</span>
@@ -1198,7 +1224,7 @@
         </div>
     </div>
 
-    <!-- 4. カード追加・編集モーダル（写真挿入・右上の数字1ずつ自由入力対応） -->
+    <!-- 4. カード追加・編集モーダル -->
     <div id="card-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white text-slate-950 comic-box rounded-3xl max-w-lg w-full p-6 sm:p-8 relative my-auto max-h-[92vh] overflow-y-auto">
             <button onclick="closeModal('card-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-950 flex items-center justify-center cursor-pointer">
@@ -1288,7 +1314,7 @@
     </div>
 
     <!-- ==========================================
-         JavaScript ロジック（パック開封・CPUバトル・PV・Firebase同期）
+         JavaScript ロジック（PV・Firebase同期・図鑑＆online追加カード表示）
     =========================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -1312,7 +1338,7 @@
                     date: '2026.11.13',
                     tag: '新弾情報',
                     title: 'パチモンカード公式ホームページが開設！',
-                    body: 'ついにパチモンカードの公式サイトがオープン！パック開封体験やCPUお試し対戦も遊べるぞ！'
+                    body: 'ついにパチモンカードの公式サイトがオープン！オンライン対戦やパック開封も遊べるぞ！'
                 },
                 {
                     id: 'news-2',
@@ -1323,9 +1349,9 @@
                 }
             ],
             howto: {
-                step1: 'お気に入りのパチモンカードを20枚集めて自分のデッキを作ろう！（同じカードはデッキに2枚まで入れられるぞ！）',
-                step2: 'じゃんけんで先攻・後攻を決め、手札を5枚引いてスタート！自分のターンに1枚ドローしてパチモンを召喚だ！',
-                step3: '右上の強さの数字や特殊効果を駆使して相手を倒そう！「永田ザウルス」を出すタイミングが勝負の鍵だ！'
+                step1: 'お気に入りのパチモンカードを最大7枚・合計戦闘力25000以下で集めて自分のデッキを作ろう！（ゲーム＞怪物＞学校＞動物＞アニメビデオの5すくみ相性も重要だ！）',
+                step2: 'お互いに手札から1枚選んで裏向きにセット！合図と同時にオープンして戦闘力を比べよう！（有利属性は1.25倍、不利属性は0.75倍になるぞ！）',
+                step3: '計算後の戦闘力が高い方がラウンド勝利！切り札「永田ザウルス」を出すタイミングが勝負の鍵だ！'
             },
             cards: [
                 {
@@ -1388,6 +1414,7 @@
             news: [],
             howto: { ...DEFAULT_DATA.howto },
             cards: [],
+            onlineCards: [],
             articles: [],
             showAllNews: false,
             showAllArticles: false
@@ -1423,14 +1450,12 @@
                     progressBar.style.width = `${pct}%`;
                 }
 
-                // 背景グラフィックの軽快なパララックス移動
                 parallaxItems.forEach(item => {
                     const speed = parseFloat(item.getAttribute('data-speed') || '0.06');
                     const offset = scrollY * speed;
                     item.style.transform = `translate3d(0, ${offset}px, 0)`;
                 });
 
-                // 現在表示中のセクションに合わせて目次のアクティブ表示を切替
                 let activeId = '';
                 const triggerY = scrollY + 220;
                 for (const id of sectionIds) {
@@ -1599,7 +1624,8 @@
             updateStorageBadge();
             state.news = [...DEFAULT_DATA.news];
             state.howto = { ...DEFAULT_DATA.howto };
-            state.cards = [...DEFAULT_DATA.cards];
+            state.cards = [];
+            state.onlineCards = [];
             state.articles = [...DEFAULT_DATA.articles];
             renderAll();
         }
@@ -1607,7 +1633,7 @@
         function updateStorageBadge() {
             const badge = document.getElementById('storage-mode-badge');
             if (badge) {
-                badge.textContent = state.useFirebase ? '保存先: Firebaseクラウド同期中 ☁️' : '保存先: ローカル保存モード';
+                badge.textContent = state.useFirebase ? '保存先: Firebaseクラウド同期中 ☁️' : '保存先: 未接続（ダミーなし）';
             }
         }
 
@@ -1618,7 +1644,7 @@
             const handleFirestoreError = () => {
                 if (!permissionHandled) {
                     permissionHandled = true;
-                    showToast('Firebaseの権限設定が未完了のためローカルモードで動作します', 'info');
+                    showToast('Firebaseに接続できませんでした', 'info');
                     fallbackToLocal();
                 }
             };
@@ -1640,18 +1666,29 @@
             }, handleFirestoreError);
 
             onSnapshot(baseCol('cards'), (snapshot) => {
-                if (snapshot.empty) {
-                    state.cards = [...DEFAULT_DATA.cards];
-                } else {
-                    const fetched = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                    if (!fetched.some(c => c.name === '永田ザウルス')) {
-                        fetched.unshift(DEFAULT_DATA.cards[0]);
-                    }
-                    state.cards = fetched;
-                }
+                state.cards = snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
                 updateHeroFeaturedCard();
                 renderCards();
             }, handleFirestoreError);
+
+            // online.html で追加されたカード（online_cards）をリアルタイム取得
+            onSnapshot(baseCol('online_cards'), (snapshot) => {
+                state.onlineCards = snapshot.docs.map(d => {
+                    const data = d.data();
+                    return {
+                        id: d.id,
+                        ...data,
+                        type: data.type || data.attr || 'オンライン限定',
+                        isOnlineAdded: true,
+                        isExclusive: Boolean(data.isExclusive)
+                    };
+                }).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                renderOnlineCards();
+            }, () => {
+                state.onlineCards = [];
+                renderOnlineCards();
+            });
 
             onSnapshot(baseCol('articles'), (snapshot) => {
                 if (snapshot.empty) {
@@ -1672,11 +1709,12 @@
             renderNews();
             renderHowto();
             renderCards();
+            renderOnlineCards();
             renderArticles();
         }
 
         function updateHeroFeaturedCard() {
-            const nagata = state.cards.find(c => c.name === '永田ザウルス');
+            const nagata = state.cards.find(c => c.name === '永田ザウルス' || c.id === 'card-nagata') || DEFAULT_DATA.cards[0];
             const heroEl = document.getElementById('hero-featured-card');
             if (!nagata || !heroEl) return;
             const powerVal = nagata.power !== undefined ? nagata.power : (nagata.atk || 9999);
@@ -1771,6 +1809,7 @@
         // 3コマ漫画風遊び方描画
         function renderHowto() {
             const container = document.getElementById('howto-content');
+            if (!container) return;
             container.innerHTML = `
                 <!-- 1コマ目 -->
                 <div class="lg:col-span-4 bg-cyan-300 comic-box rounded-3xl p-6 flex flex-col justify-between relative">
@@ -1779,7 +1818,7 @@
                             <span class="bg-slate-950 text-cyan-300 font-arcade text-xs px-3 py-1 rounded-full">1コマ目</span>
                             <span class="text-3xl">🃏</span>
                         </div>
-                        <h3 class="font-display text-xl sm:text-2xl text-slate-950 mb-3">20枚デッキを組め！</h3>
+                        <h3 class="font-display text-xl sm:text-2xl text-slate-950 mb-3">7枚＆25000以下デッキ！</h3>
                         <div class="bg-white border-[3px] border-slate-950 rounded-2xl p-4 text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed whitespace-pre-line">
                             ${escapeHTML(state.howto.step1)}
                         </div>
@@ -1793,7 +1832,7 @@
                             <span class="bg-slate-950 text-amber-300 font-arcade text-xs px-3 py-1 rounded-full">2コマ目</span>
                             <span class="text-3xl">⚡</span>
                         </div>
-                        <h3 class="font-display text-xl sm:text-2xl text-slate-950 mb-3">手札から召喚バトル！</h3>
+                        <h3 class="font-display text-xl sm:text-2xl text-slate-950 mb-3">裏向き＆同時オープン！</h3>
                         <div class="bg-white border-[3px] border-slate-950 rounded-2xl p-4 text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed whitespace-pre-line">
                             ${escapeHTML(state.howto.step2)}
                         </div>
@@ -1857,21 +1896,20 @@
             }
 
             if (filtered.length === 0) {
-                container.innerHTML = `<p class="col-span-full text-center text-slate-600 font-black py-10">条件に一致するカードはまだ登録されていません。</p>`;
+                container.innerHTML = `<p class="col-span-full text-center text-slate-600 font-black py-10">${state.useFirebase ? '条件に一致するカードはまだ登録されていません。' : 'Firebaseからカードデータを読み込み中です...'}</p>`;
                 return;
             }
 
             container.innerHTML = filtered.map((card) => {
-                const isHolo = card.isHolo || card.rarity === 'SSR';
-                const theme = window.getTypeThemeSync(card.type);
-                const bgClass = isHolo ? 'card-holo-rainbow' : theme.cardBg;
-
                 const powerVal = card.power !== undefined ? card.power : (card.atk || 1000);
+                const isHolo = Boolean(card.isHolo || card.rarity === 'SSR' || Number(powerVal) > 9000);
+                const theme = window.getTypeThemeSync(card.type, card.name);
+                const bgClass = isHolo ? 'card-holo-rainbow' : theme.cardBg;
                 const descVal = card.desc || [card.skill, card.flavor].filter(Boolean).join('\n');
 
                 const visualHtml = card.imageUrl
-                    ? `<img src="${card.imageUrl}" alt="${escapeHTML(card.name)}" class="w-full h-full object-cover relative z-10">`
-                    : (card.id === 'card-nagata'
+                    ? `<img src="${card.imageUrl}" alt="${escapeHTML(card.name)}" onerror="this.onerror=null; this.outerHTML='<span class=\\'text-6xl relative z-10\\'>${escapeHTML(card.emoji || '👾')}</span>';" class="w-full h-full object-cover relative z-10">`
+                    : (card.id === 'card-nagata' || card.name === '永田ザウルス'
                         ? `<div class="relative z-10">${window.getNagataSvgHtml('w-32 h-32')}</div>`
                         : `<span class="text-6xl relative z-10 drop-shadow-[0_4px_0_rgba(15,23,42,0.3)] transform transition-transform duration-300 group-hover:scale-110">${escapeHTML(card.emoji || '👾')}</span>`);
 
@@ -1926,10 +1964,82 @@
             }).join('');
         };
 
+        // online.html で追加されたカード（online追加カード）描画
+        window.renderOnlineCards = function() {
+            const section = document.getElementById('online-cards-section');
+            const grid = document.getElementById('online-cards-grid');
+            const countBadge = document.getElementById('online-cards-count-badge');
+            if (!section || !grid) return;
+
+            if (state.onlineCards.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            if (countBadge) countBadge.textContent = `${state.onlineCards.length} CARDS`;
+
+            grid.innerHTML = state.onlineCards.map((card) => {
+                const powerVal = card.power !== undefined ? card.power : 1000;
+                const isHolo = Boolean(card.isHolo || Number(powerVal) > 9000);
+                const theme = window.getTypeThemeSync(card.type || card.attr, card.name);
+                const bgClass = isHolo ? 'card-holo-rainbow' : theme.cardBg;
+                const descVal = card.desc || 'パチモンカードオンライン追加キャラクター';
+
+                const tagBadge = card.isExclusive
+                    ? `<span class="bg-gradient-to-r from-amber-400 to-rose-500 text-white border-2 border-slate-950 font-black px-2 py-0.5 rounded-full text-[10px]">専用カード</span>`
+                    : `<span class="bg-sky-500 text-white border-2 border-slate-950 font-black px-2 py-0.5 rounded-full text-[10px]">online追加カード</span>`;
+
+                const visualHtml = card.imageUrl
+                    ? `<img src="${card.imageUrl}" alt="${escapeHTML(card.name)}" onerror="this.onerror=null; this.outerHTML='<span class=\\'text-6xl relative z-10\\'>${escapeHTML(card.emoji || '⚡')}</span>';" class="w-full h-full object-cover relative z-10">`
+                    : `<span class="text-6xl relative z-10 drop-shadow-[0_4px_0_rgba(15,23,42,0.3)] transform transition-transform duration-300 group-hover:scale-110">${escapeHTML(card.emoji || '⚡')}</span>`;
+
+                return `
+                    <div class="card-perspective">
+                        <div onmousemove="handleCardTilt(event, this)" onmouseleave="resetCardTilt(this)" onclick="openCardDetail('${card.id}')" class="tcg-card comic-box comic-box-hover ${bgClass} rounded-[22px] p-4 h-full flex flex-col justify-between cursor-pointer group">
+                            <div class="card-glare"></div>
+                            <div>
+                                <div class="flex justify-between items-center mb-1.5 gap-1.5">
+                                    ${tagBadge}
+                                    <span class="bg-slate-950 text-amber-300 font-arcade px-2.5 py-0.5 rounded-lg text-lg shrink-0">
+                                        ${escapeHTML(String(powerVal))}
+                                    </span>
+                                </div>
+                                <div class="mb-2">
+                                    <span class="${theme.badge} border-2 border-slate-950 font-black px-2.5 py-0.5 rounded-full text-xs inline-block">
+                                        ${escapeHTML(card.type || card.attr)}
+                                    </span>
+                                </div>
+
+                                <div class="w-full h-40 rounded-xl ${theme.artBg} border-[3px] border-slate-950 flex items-center justify-center mb-3 relative overflow-hidden">
+                                    ${visualHtml}
+                                </div>
+
+                                <h3 class="font-display text-xl text-slate-950 text-center mb-2 tracking-wide">
+                                    ${escapeHTML(card.name)}
+                                </h3>
+
+                                <div class="bg-white border-2 border-slate-950 rounded-xl p-3 text-slate-900 text-xs sm:text-sm">
+                                    <p class="font-extrabold leading-relaxed whitespace-pre-line">${escapeHTML(descVal)}</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-3.5 relative z-20">
+                                <button type="button" onclick="event.stopPropagation(); openCardDetail('${card.id}')" class="w-full bg-slate-950 hover:bg-slate-800 text-white py-2 rounded-xl text-xs font-black transition cursor-pointer">
+                                    <i class="fa-solid fa-magnifying-glass-plus text-cyan-300 mr-1"></i>カードをよく見る
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
         // 開発秘話・攻略記事描画（直近3件＋詳しく見る）
         function renderArticles() {
             const container = document.getElementById('articles-list');
             const moreContainer = document.getElementById('articles-more-container');
+            if (!container) return;
 
             if (state.articles.length === 0) {
                 container.innerHTML = `<p class="text-slate-600 font-bold text-sm py-8 text-center">まだ記事が投稿されていません。</p>`;
@@ -2157,7 +2267,6 @@
                 ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
             }
 
-            // 爽快なスカイブルー＆サンシャイングラデーション背景
             const bgGrad = ctx.createLinearGradient(0, 0, w, h);
             bgGrad.addColorStop(0, '#0284c7');
             bgGrad.addColorStop(0.5, '#2563eb');
@@ -2165,7 +2274,6 @@
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, w, h);
 
-            // 回転サンバースト光線
             ctx.save();
             ctx.translate(w / 2, h / 2);
             ctx.rotate(t * 0.25);
@@ -2237,11 +2345,10 @@
                 ctx.textBaseline = 'middle';
                 ctx.fillStyle = '#ffffff';
                 ctx.font = `900 ${Math.floor(w * 0.034)}px "Dela Gothic One", sans-serif`;
-                const text = localT < 2.5 ? '20枚デッキで真剣勝負！' : 'パワーと特殊能力で逆転せよ！';
+                const text = localT < 2.5 ? '最大7枚・25000以下で真剣勝負！' : '5すくみ＆同時オープンで逆転せよ！';
                 ctx.fillText(text, w / 2, h * 0.5);
             } else if (t < 15.5) {
                 const localT = t - 9.5;
-                // 永田ザウルスはここでは出さない
                 const regularCards = state.cards.filter(c => c.id !== 'card-nagata' && (!c.name || !c.name.includes('永田ザウルス')));
                 const showcase = regularCards.length > 0 ? regularCards : DEFAULT_DATA.cards.slice(1);
                 const idx = Math.floor(localT / 2.0) % showcase.length;
