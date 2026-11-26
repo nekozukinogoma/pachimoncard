@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -33,7 +32,7 @@
     <style>
         /* ==========================================
            PACHIMON CARD ONLINE: モダンプラチナTCG空間
-           1画面固定（スクロールなし）ゲームクライアント
+           スマホ〜PC完全最適化 1画面クライアント
         ========================================== */
         html, body {
             height: 100dvh;
@@ -63,18 +62,18 @@
             background-image:
                 linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-            background-size: 32px 32px;
+            background-size: 28px 28px;
         }
 
         /* ガラスモーフィズム・パネル */
         .glass-panel {
-            background: rgba(255, 255, 255, 0.84);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.95);
             box-shadow:
-                0 10px 30px -5px rgba(15, 23, 42, 0.08),
-                0 4px 10px -2px rgba(15, 23, 42, 0.04),
+                0 8px 24px -4px rgba(15, 23, 42, 0.08),
+                0 2px 6px -1px rgba(15, 23, 42, 0.04),
                 inset 0 1px 0 rgba(255, 255, 255, 1);
         }
 
@@ -87,12 +86,12 @@
         /* 立体TCGカードフレーム＆ホログラム光沢 */
         .tcg-card-shell {
             position: relative;
-            border-radius: 16px;
+            border-radius: 14px;
             background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
             box-shadow:
-                0 14px 28px -6px rgba(15, 23, 42, 0.22),
-                0 4px 10px -2px rgba(15, 23, 42, 0.1),
-                inset 0 0 0 2px rgba(255, 255, 255, 0.95);
+                0 10px 22px -5px rgba(15, 23, 42, 0.2),
+                0 3px 8px -2px rgba(15, 23, 42, 0.1),
+                inset 0 0 0 1.5px rgba(255, 255, 255, 0.95);
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
             transform-style: preserve-3d;
         }
@@ -180,7 +179,7 @@
             inset: 0;
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
-            border-radius: 18px;
+            border-radius: 16px;
         }
         .flip-face-back {
             transform: rotateY(0deg);
@@ -194,21 +193,21 @@
             background:
                 radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.28) 0%, transparent 68%),
                 linear-gradient(155deg, #090d16 0%, #172033 50%, #0b1120 100%);
-            border: 3px solid #cbd5e1;
+            border: 2.5px solid #cbd5e1;
             box-shadow:
-                0 14px 28px -6px rgba(15, 23, 42, 0.42),
+                0 12px 24px -6px rgba(15, 23, 42, 0.42),
                 inset 0 0 0 2px rgba(56, 189, 248, 0.25);
         }
 
         /* 勝敗アニメーション */
         @keyframes clashPulse {
             0% { transform: scale(1); }
-            45% { transform: scale(1.08); }
+            45% { transform: scale(1.06); }
             100% { transform: scale(1); }
         }
         .animate-clash-win {
             animation: clashPulse 0.55s ease-out;
-            box-shadow: 0 0 0 3px #f59e0b, 0 20px 35px -5px rgba(245, 158, 11, 0.45) !important;
+            box-shadow: 0 0 0 3px #f59e0b, 0 16px 28px -5px rgba(245, 158, 11, 0.45) !important;
         }
         .animate-clash-lose {
             opacity: 0.58;
@@ -218,7 +217,7 @@
 
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
+            50% { transform: translateY(-4px); }
         }
         .animate-float-card {
             animation: floatSlow 3.6s ease-in-out infinite;
@@ -227,7 +226,7 @@
         /* パック開封アニメーション＆レアリティオーラ */
         @keyframes packIdleHover {
             0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-            50% { transform: translateY(-8px) rotate(1.5deg); }
+            50% { transform: translateY(-6px) rotate(1.5deg); }
         }
         .animate-pack-idle {
             animation: packIdleHover 3.2s ease-in-out infinite;
@@ -246,8 +245,8 @@
         }
 
         @keyframes cardPopReveal {
-            0% { transform: scale(0.7) translateY(24px); opacity: 0; }
-            70% { transform: scale(1.04) translateY(-4px); opacity: 1; }
+            0% { transform: scale(0.7) translateY(20px); opacity: 0; }
+            70% { transform: scale(1.04) translateY(-3px); opacity: 1; }
             100% { transform: scale(1) translateY(0); opacity: 1; }
         }
         .animate-card-pop {
@@ -255,13 +254,13 @@
         }
 
         .rarity-aura-god {
-            box-shadow: 0 0 0 3px #f59e0b, 0 0 28px rgba(245, 158, 11, 0.75), 0 14px 28px -6px rgba(15, 23, 42, 0.25) !important;
+            box-shadow: 0 0 0 3px #f59e0b, 0 0 26px rgba(245, 158, 11, 0.75), 0 12px 24px -6px rgba(15, 23, 42, 0.25) !important;
         }
         .rarity-aura-ssr {
-            box-shadow: 0 0 0 2.5px #a855f7, 0 0 22px rgba(168, 85, 247, 0.55), 0 12px 24px -6px rgba(15, 23, 42, 0.2) !important;
+            box-shadow: 0 0 0 2.5px #a855f7, 0 0 20px rgba(168, 85, 247, 0.55), 0 10px 22px -6px rgba(15, 23, 42, 0.2) !important;
         }
         .rarity-aura-sr {
-            box-shadow: 0 0 0 2px #06b6d4, 0 0 16px rgba(6, 182, 212, 0.4), 0 10px 20px -6px rgba(15, 23, 42, 0.16) !important;
+            box-shadow: 0 0 0 2px #06b6d4, 0 0 14px rgba(6, 182, 212, 0.4), 0 8px 18px -6px rgba(15, 23, 42, 0.16) !important;
         }
 
         /* パック開封：縦連なりスワイプスタックカード */
@@ -274,10 +273,10 @@
             transition: none !important;
         }
 
-        /* 内部スクロールエリア用カスタムスクロールバー（画面全体は100dvh固定） */
+        /* 内部スクロールエリア用カスタムスクロールバー */
         .inner-scroll::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
+            width: 4px;
+            height: 4px;
         }
         .inner-scroll::-webkit-scrollbar-track {
             background: transparent;
@@ -291,64 +290,66 @@
 <body class="platinum-arena-bg subtle-hex-grid font-sans flex flex-col justify-between">
 
     <!-- トースト通知コンテナ -->
-    <div id="toast-container" class="fixed top-16 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-14 right-3 left-3 sm:left-auto z-50 flex flex-col gap-1.5 pointer-events-none"></div>
 
     <!-- ==========================================
-         TOP BAR: ゲームクライアント・ヘッダー
+         TOP BAR: 1行コンパクト・ゲームクライアントヘッダー
     =========================================== -->
-    <header class="shrink-0 px-3 sm:px-6 pt-2.5 pb-1.5 z-30">
-        <div class="max-w-6xl mx-auto glass-panel rounded-2xl px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2">
-            <!-- 左側：ゲームタイトル＆ホーム帰還ボタン -->
-            <div class="flex items-center gap-2.5">
-                <button id="header-back-home-btn" onclick="switchScreen('home')" class="hidden bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-xl text-xs font-black items-center gap-1.5 shadow-sm transition cursor-pointer">
+    <header class="shrink-0 px-2.5 sm:px-6 pt-2 pb-1 z-30">
+        <div class="max-w-6xl mx-auto glass-panel rounded-2xl px-2.5 sm:px-5 py-1.5 sm:py-2 flex items-center justify-between gap-1.5">
+            <!-- 左側：戻るボタン ＆ ロゴ（絶対に折り返さない） -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
+                <button id="header-back-home-btn" onclick="switchScreen('home')" class="hidden bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-black items-center gap-1 shadow-sm transition cursor-pointer whitespace-nowrap shrink-0">
                     <i class="fa-solid fa-arrow-left text-cyan-300"></i>
-                    <span>ホーム</span>
+                    <span>戻る</span>
                 </button>
-                <div onclick="switchScreen('home')" class="flex items-center gap-2.5 cursor-pointer group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-slate-700/80 flex items-center justify-center shadow-md group-hover:scale-105 transition relative overflow-hidden">
+                <div onclick="switchScreen('home')" class="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer group shrink-0">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-slate-700/80 flex items-center justify-center shadow-sm group-hover:scale-105 transition relative overflow-hidden shrink-0">
                         <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/20 via-transparent to-amber-400/25"></div>
-                        <svg viewBox="0 0 36 36" class="w-7 h-7 relative z-10" fill="none">
+                        <svg viewBox="0 0 36 36" class="w-5 h-5 sm:w-7 sm:h-7 relative z-10" fill="none">
                             <rect x="6" y="7" width="14" height="20" rx="3" transform="rotate(-12 13 17)" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
                             <rect x="15" y="7" width="14" height="20" rx="3" transform="rotate(10 22 17)" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
                             <path d="M18 10.5L19.9 15.1L24.5 17L19.9 18.9L18 23.5L16.1 18.9L11.5 17L16.1 15.1L18 10.5Z" fill="#fde047"/>
                         </svg>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-1.5">
-                            <h1 class="font-heading font-black text-sm sm:text-base text-slate-900 tracking-tight">パチモンカード</h1>
-                            <span class="bg-gradient-to-r from-slate-900 to-indigo-950 text-cyan-300 font-num font-bold text-[10px] px-2 py-0.5 rounded-md tracking-wider border border-slate-700/60">ONLINE</span>
+                    <div class="whitespace-nowrap">
+                        <div class="flex items-center gap-1">
+                            <h1 class="font-heading font-black text-xs sm:text-base text-slate-900 tracking-tight whitespace-nowrap">
+                                パチモン<span class="hidden min-[380px]:inline">カード</span>
+                            </h1>
+                            <span class="bg-gradient-to-r from-slate-900 to-indigo-950 text-cyan-300 font-num font-bold text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded tracking-wider border border-slate-700/60 whitespace-nowrap">ONLINE</span>
                         </div>
-                        <p class="hidden sm:block text-[10px] font-bold text-slate-500">5すくみ同時オープン・カードバトル</p>
+                        <p class="hidden md:block text-[10px] font-bold text-slate-500">5すくみ同時オープン・カードバトル</p>
                     </div>
                 </div>
             </div>
 
-            <!-- 右側：公式サイトへ・5すくみ相性・データ同期・管理者ログイン -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <a href="index.html" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 shadow-sm px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
-                    <i class="fa-solid fa-house text-rose-500"></i>
+            <!-- 右側：各種ユーティリティボタン（1行・折り返しゼロ） -->
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+                <a href="index.html" title="公式サイトへ戻る" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 shadow-sm w-8 h-8 md:w-auto md:h-auto md:px-3 md:py-1.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-house text-rose-500 text-xs"></i>
                     <span class="hidden md:inline">公式サイト</span>
                 </a>
 
-                <button onclick="openAffinityModal()" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 shadow-sm px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
-                    <i class="fa-solid fa-diagram-project text-indigo-600"></i>
+                <button onclick="openAffinityModal()" title="5すくみ相性" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 shadow-sm w-8 h-8 md:w-auto md:h-auto md:px-3 md:py-1.5 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-diagram-project text-indigo-600 text-xs"></i>
                     <span class="hidden md:inline">5すくみ相性</span>
                 </button>
 
-                <button onclick="forceSyncCards()" id="sync-status-btn" title="カードデータを再同期" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer">
-                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span id="sync-label">同期中</span>
+                <button onclick="forceSyncCards()" id="sync-status-btn" title="カードデータを再同期" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 h-8 px-2 sm:px-2.5 rounded-xl text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer whitespace-nowrap shrink-0">
+                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                    <span id="sync-label" class="whitespace-nowrap">同期中</span>
                 </button>
 
                 <!-- 管理者ログイン／ログアウトボタン -->
-                <button id="btn-admin-login-open" onclick="openAdminLoginModal()" class="bg-slate-900 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                <button id="btn-admin-login-open" onclick="openAdminLoginModal()" title="管理者ログイン" class="bg-slate-900 hover:bg-indigo-700 text-white h-8 px-2.5 sm:px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1 shadow-sm transition cursor-pointer whitespace-nowrap shrink-0">
                     <i class="fa-solid fa-key text-amber-300 text-[11px]"></i>
                     <span class="hidden sm:inline">管理者</span>
                 </button>
-                <div id="admin-active-pill" class="hidden items-center gap-1.5 bg-amber-100 border border-amber-300 text-amber-950 px-2.5 py-1 rounded-xl text-[11px] font-black">
-                    <i class="fa-solid fa-crown text-amber-600"></i>
-                    <span class="hidden sm:inline">管理者中</span>
-                    <button onclick="logoutAdminMode()" class="ml-1 bg-slate-900 text-white px-2 py-0.5 rounded-lg text-[10px] hover:bg-rose-600 transition cursor-pointer">終了</button>
+                <div id="admin-active-pill" class="hidden items-center gap-1 bg-amber-100 border border-amber-300 text-amber-950 h-8 px-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0">
+                    <i class="fa-solid fa-crown text-amber-600 text-[10px]"></i>
+                    <span class="hidden sm:inline">管理者</span>
+                    <button onclick="logoutAdminMode()" class="bg-slate-900 text-white px-2 py-0.5 rounded-lg text-[10px] hover:bg-rose-600 transition cursor-pointer whitespace-nowrap">終了</button>
                 </div>
             </div>
         </div>
@@ -357,132 +358,137 @@
     <!-- ==========================================
          MAIN VIEWPORT: 1画面切替エリア
     =========================================== -->
-    <main class="flex-1 min-h-0 px-3 sm:px-6 pt-1.5 pb-3 flex flex-col justify-center overflow-hidden">
+    <main class="flex-1 min-h-0 px-2.5 sm:px-6 pt-1 pb-2.5 flex flex-col justify-center overflow-hidden">
         <div class="max-w-6xl w-full h-full mx-auto flex flex-col min-h-0">
 
             <!-- ==========================================
                  SCREEN 1: ホーム画面 (HOME)
+                 スマホ縦画面でも全ボタンが重ならず1画面に収まるフレックス設計
             =========================================== -->
-            <section id="screen-home" class="h-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-center min-h-0">
-                <!-- 左カラム：マイデッキ・エース展示＆デッキスペック -->
-                <div class="lg:col-span-5 h-full max-h-[540px] glass-panel rounded-3xl p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span class="text-[10px] font-num font-bold tracking-widest text-indigo-600 uppercase">ACTIVE DECK</span>
-                            <h2 class="font-heading font-black text-lg sm:text-xl text-slate-900">現在の出撃デッキ</h2>
+            <section id="screen-home" class="h-full flex flex-col lg:grid lg:grid-cols-12 gap-2.5 sm:gap-4 lg:items-center min-h-0">
+
+                <!-- 上部（PCでは左5カラム）：現在の出撃デッキ -->
+                <div class="shrink-0 lg:shrink lg:col-span-5 lg:h-full lg:max-h-[540px] glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-5 flex flex-col justify-between gap-2 relative overflow-hidden">
+                    <!-- ヘッダー行（カードと絶対に重ならない独立ブロック） -->
+                    <div class="shrink-0 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="block text-[9px] sm:text-[10px] font-num font-bold tracking-widest text-indigo-600 uppercase leading-none">ACTIVE DECK</span>
+                            <h2 class="font-heading font-black text-sm sm:text-xl text-slate-900 truncate mt-0.5">現在の出撃デッキ</h2>
                         </div>
-                        <button onclick="switchScreen('deck')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs px-3 py-1.5 rounded-xl transition cursor-pointer">
+                        <button onclick="switchScreen('deck')" class="shrink-0 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 font-black text-[11px] sm:text-xs px-2.5 sm:px-3 py-1.5 rounded-xl transition cursor-pointer whitespace-nowrap">
                             <i class="fa-solid fa-sliders mr-1"></i>編成する
                         </button>
                     </div>
 
-                    <!-- 中央エースカードショーケース -->
-                    <div class="flex-1 flex flex-col items-center justify-center my-2 min-h-0" id="home-showcase-area"></div>
+                    <!-- 中央エースカードショーケース（スマホは横型コンパクト・PCは縦型大カード） -->
+                    <div class="flex-1 flex items-center justify-center min-h-0" id="home-showcase-area"></div>
 
                     <!-- デッキ制限ステータスバー（最大7枚・合計戦闘力25000以下） -->
-                    <div class="bg-slate-900 text-white rounded-2xl p-3.5 space-y-2 shadow-inner">
-                        <div class="flex items-center justify-between text-xs font-bold">
-                            <span class="text-slate-300">デッキ枚数 <span class="text-white font-num text-sm ml-1" id="home-deck-count">0 / 7枚</span></span>
-                            <span class="text-slate-300">合計戦闘力 <span class="font-num text-sm ml-1 text-cyan-300" id="home-deck-power">0 / 25000</span></span>
+                    <div class="shrink-0 bg-slate-900 text-white rounded-xl sm:rounded-2xl px-3 py-2 sm:p-3.5 space-y-1.5 shadow-inner">
+                        <div class="flex items-center justify-between text-[11px] sm:text-xs font-bold gap-2">
+                            <span class="text-slate-300 whitespace-nowrap">枚数 <span class="text-white font-num text-xs sm:text-sm ml-0.5" id="home-deck-count">0 / 7枚</span></span>
+                            <span class="text-slate-300 whitespace-nowrap">戦闘力 <span class="font-num text-xs sm:text-sm ml-0.5 text-cyan-300" id="home-deck-power">0 / 25000</span></span>
                         </div>
-                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="w-full h-1.5 sm:h-2 bg-slate-800 rounded-full overflow-hidden">
                             <div id="home-power-bar" class="h-full bg-gradient-to-r from-cyan-400 to-indigo-400 transition-all duration-300" style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 右カラム：ゲームメインアクション（パック開封・対戦・編成・図鑑） -->
-                <div class="lg:col-span-7 h-full max-h-[540px] flex flex-col justify-between gap-3 min-h-0">
-                    <!-- パック開封ヒーローバナー（1日2パック制限ステータス連動） -->
-                    <button id="home-pack-banner-btn" onclick="switchScreen('pack')" class="group relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-white p-4 sm:p-5 text-left flex items-center justify-between gap-4 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition cursor-pointer">
-                        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/20 blur-xl group-hover:scale-125 transition"></div>
-                        <div class="space-y-1 relative z-10">
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <span class="inline-flex items-center gap-1 bg-slate-950/35 backdrop-blur-sm text-amber-100 font-num font-bold text-[10px] px-2.5 py-0.5 rounded-full">
-                                    <i class="fa-solid fa-sparkles text-amber-200"></i> 5-CARD BOOSTER PACK
+                <!-- 下部（PCでは右7カラム）：パック開封・対戦・編成・コレクション -->
+                <div class="flex-1 min-h-0 lg:col-span-7 lg:h-full lg:max-h-[540px] flex flex-col justify-between gap-2 sm:gap-3">
+
+                    <!-- 1. パック開封ヒーローバナー -->
+                    <button id="home-pack-banner-btn" onclick="switchScreen('pack')" class="shrink-0 group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-white p-3 sm:p-5 text-left flex items-center justify-between gap-3 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition cursor-pointer">
+                        <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/20 blur-xl group-hover:scale-125 transition"></div>
+                        <div class="min-w-0 flex-1 space-y-0.5 sm:space-y-1 relative z-10">
+                            <div class="flex items-center gap-1.5 overflow-hidden">
+                                <span class="hidden sm:inline-flex items-center gap-1 bg-slate-950/35 text-amber-100 font-num font-bold text-[10px] px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
+                                    <i class="fa-solid fa-sparkles text-amber-200"></i> 5-CARD PACK
                                 </span>
-                                <span id="home-pack-quota-badge" class="inline-flex items-center gap-1 bg-white text-slate-950 font-black text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full shadow-sm">
+                                <span id="home-pack-quota-badge" class="inline-flex items-center gap-1 bg-white text-slate-950 font-black text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap truncate">
                                     本日の残り: 2 / 2 パック
                                 </span>
                             </div>
-                            <h3 class="font-heading font-black text-xl sm:text-2xl tracking-tight drop-shadow-sm">カードパックを開封する！</h3>
-                            <p id="home-pack-subtext" class="text-[11px] sm:text-xs font-bold text-white/95">
+                            <h3 class="font-heading font-black text-base sm:text-2xl tracking-tight drop-shadow-sm truncate">カードパックを開封する！</h3>
+                            <p id="home-pack-subtext" class="text-[10px] sm:text-xs font-bold text-white/95 line-clamp-1 sm:line-clamp-2">
                                 1日2パックまで開封可能！5枚入りパックをめくってカードを集めよう！
                             </p>
                         </div>
-                        <div class="shrink-0 w-14 h-16 rounded-2xl bg-slate-950/25 border border-white/40 flex flex-col items-center justify-center shadow-inner group-hover:rotate-6 transition relative z-10">
-                            <i id="home-pack-icon" class="fa-solid fa-box-open text-2xl text-amber-200"></i>
-                            <span id="home-pack-mini-count" class="font-num font-bold text-[10px] mt-0.5">2 / 2</span>
+                        <div class="shrink-0 w-12 h-14 sm:w-14 sm:h-16 rounded-xl sm:rounded-2xl bg-slate-950/25 border border-white/40 flex flex-col items-center justify-center shadow-inner group-hover:rotate-6 transition relative z-10">
+                            <i id="home-pack-icon" class="fa-solid fa-box-open text-lg sm:text-2xl text-amber-200"></i>
+                            <span id="home-pack-mini-count" class="font-num font-bold text-[10px] mt-0.5 whitespace-nowrap">2 / 2</span>
                         </div>
                     </button>
 
-                    <!-- メイン対戦カード2種 -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 min-h-0">
-                        <!-- CPU対戦 -->
-                        <button onclick="startCpuBattle()" class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-4 sm:p-5 text-left flex flex-col justify-between shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition cursor-pointer">
-                            <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-cyan-400/15 blur-xl group-hover:bg-cyan-400/25 transition"></div>
-                            <div class="flex items-center justify-between">
-                                <span class="bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 font-num font-bold text-xs px-2.5 py-0.5 rounded-lg">SOLO DUEL</span>
-                                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-cyan-300 text-base">
+                    <!-- 2. メイン対戦カード2種（スマホでも2列横並びにして高さを確保） -->
+                    <div class="flex-1 min-h-0 grid grid-cols-2 gap-2 sm:gap-3">
+                        <!-- CPUバトル -->
+                        <button onclick="startCpuBattle()" class="group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-3 sm:p-5 text-left flex flex-col justify-between shadow-md hover:shadow-xl hover:-translate-y-0.5 transition cursor-pointer min-h-0">
+                            <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-cyan-400/15 blur-xl group-hover:bg-cyan-400/25 transition"></div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="bg-cyan-400/20 text-cyan-300 border border-cyan-400/30 font-num font-bold text-[9px] sm:text-xs px-2 py-0.5 rounded-md whitespace-nowrap">SOLO DUEL</span>
+                                <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-white/10 flex items-center justify-center text-cyan-300 text-xs sm:text-base shrink-0">
                                     <i class="fa-solid fa-robot"></i>
                                 </div>
                             </div>
-                            <div class="my-1.5">
-                                <h3 class="font-heading font-black text-lg sm:text-xl tracking-tight">CPUバトル</h3>
-                                <p class="text-xs text-slate-300 font-medium mt-1 leading-relaxed">
+                            <div class="my-1 min-w-0">
+                                <h3 class="font-heading font-black text-sm sm:text-xl tracking-tight truncate">CPUバトル</h3>
+                                <p class="text-[10px] sm:text-xs text-slate-300 font-medium mt-0.5 leading-snug line-clamp-2">
                                     25000以下デッキのCPUと同時めくり勝負！
                                 </p>
                             </div>
-                            <div class="inline-flex items-center gap-2 text-xs font-black text-cyan-300">
-                                <span>今すぐ対戦開始</span>
+                            <div class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-black text-cyan-300 whitespace-nowrap">
+                                <span>今すぐ対戦</span>
                                 <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
                             </div>
                         </button>
 
-                        <!-- オンライン合言葉対戦 -->
-                        <button onclick="openOnlineLobbyModal()" class="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 text-white p-4 sm:p-5 text-left flex flex-col justify-between shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition cursor-pointer">
-                            <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-white/20 blur-xl group-hover:bg-white/30 transition"></div>
-                            <div class="flex items-center justify-between">
-                                <span class="bg-white/20 text-white border border-white/30 font-num font-bold text-xs px-2.5 py-0.5 rounded-lg">ONLINE MATCH</span>
-                                <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-white text-base">
+                        <!-- 合言葉オンライン -->
+                        <button onclick="openOnlineLobbyModal()" class="group relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-600 text-white p-3 sm:p-5 text-left flex flex-col justify-between shadow-md hover:shadow-xl hover:-translate-y-0.5 transition cursor-pointer min-h-0">
+                            <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/20 blur-xl group-hover:bg-white/30 transition"></div>
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="bg-white/20 text-white border border-white/30 font-num font-bold text-[9px] sm:text-xs px-2 py-0.5 rounded-md whitespace-nowrap">ONLINE</span>
+                                <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-white/15 flex items-center justify-center text-white text-xs sm:text-base shrink-0">
                                     <i class="fa-solid fa-wifi"></i>
                                 </div>
                             </div>
-                            <div class="my-1.5">
-                                <h3 class="font-heading font-black text-lg sm:text-xl tracking-tight">合言葉オンライン</h3>
-                                <p class="text-xs text-blue-100 font-medium mt-1 leading-relaxed">
-                                    友達と同じ合言葉を入れてリアルタイム対決！
+                            <div class="my-1 min-w-0">
+                                <h3 class="font-heading font-black text-sm sm:text-xl tracking-tight truncate">合言葉オンライン</h3>
+                                <p class="text-[10px] sm:text-xs text-blue-100 font-medium mt-0.5 leading-snug line-clamp-2">
+                                    友達と同じ合言葉でリアルタイム対決！
                                 </p>
                             </div>
-                            <div class="inline-flex items-center gap-2 text-xs font-black text-amber-200">
-                                <span>ルームを作成 / 入室</span>
+                            <div class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-black text-amber-200 whitespace-nowrap">
+                                <span>作成 / 入室</span>
                                 <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
                             </div>
                         </button>
                     </div>
 
-                    <!-- デッキ編成 ＆ 所持カードコレクション -->
-                    <div class="grid grid-cols-2 gap-3">
-                        <button onclick="switchScreen('deck')" class="glass-panel hover:bg-white rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 text-left transition cursor-pointer">
-                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-base shrink-0">
+                    <!-- 3. デッキ編成 ＆ カード図鑑・所持（文字折り返しゼロ） -->
+                    <div class="shrink-0 grid grid-cols-2 gap-2 sm:gap-3">
+                        <button onclick="switchScreen('deck')" class="glass-panel hover:bg-white rounded-2xl p-2.5 sm:p-4 flex items-center gap-2 sm:gap-3 text-left transition cursor-pointer min-w-0">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm sm:text-base shrink-0">
                                 <i class="fa-solid fa-layer-group"></i>
                             </div>
-                            <div>
-                                <div class="font-heading font-black text-sm sm:text-base text-slate-900">デッキ編成</div>
-                                <div class="text-[11px] font-bold text-slate-500">最大7枚・合計25000以下</div>
+                            <div class="min-w-0 flex-1">
+                                <div class="font-heading font-black text-xs sm:text-base text-slate-900 truncate">デッキ編成</div>
+                                <div class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate">最大7枚・25000以下</div>
                             </div>
                         </button>
 
-                        <button onclick="switchScreen('cards')" class="glass-panel hover:bg-white rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 text-left transition cursor-pointer">
-                            <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-base shrink-0">
+                        <button onclick="switchScreen('cards')" class="glass-panel hover:bg-white rounded-2xl p-2.5 sm:p-4 flex items-center gap-2 sm:gap-3 text-left transition cursor-pointer min-w-0">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center text-sm sm:text-base shrink-0">
                                 <i class="fa-solid fa-book-bookmark"></i>
                             </div>
-                            <div>
-                                <div class="font-heading font-black text-sm sm:text-base text-slate-900">所持コレクション</div>
-                                <div class="text-[11px] font-bold text-slate-500" id="home-total-cards-label">持っているカードを確認</div>
+                            <div class="min-w-0 flex-1">
+                                <div class="font-heading font-black text-xs sm:text-base text-slate-900 truncate">カード図鑑</div>
+                                <div class="text-[10px] sm:text-[11px] font-bold text-slate-500 truncate" id="home-total-cards-label">所持状況を確認</div>
                             </div>
                         </button>
                     </div>
+
                 </div>
             </section>
 
@@ -491,48 +497,42 @@
             =========================================== -->
             <section id="screen-pack" class="hidden h-full flex-col justify-between gap-2 min-h-0">
                 <!-- 上部：1日2パック制限バー ＆ 排出確率テーブル -->
-                <div class="shrink-0 glass-panel rounded-2xl p-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="bg-amber-500 text-white font-num font-bold text-xs px-2.5 py-1 rounded-lg">5 CARDS PACK</span>
-                        <h2 class="font-heading font-black text-sm sm:text-base text-slate-900">ブースターパック</h2>
-                        <span id="pack-daily-limit-badge" class="bg-slate-900 text-amber-300 font-black text-xs px-3 py-1 rounded-full shadow-sm">
+                <div class="shrink-0 glass-panel rounded-2xl p-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <span class="bg-amber-500 text-white font-num font-bold text-[10px] sm:text-xs px-2 py-0.5 rounded-lg whitespace-nowrap">5 CARDS PACK</span>
+                        <h2 class="font-heading font-black text-xs sm:text-base text-slate-900 whitespace-nowrap">ブースターパック</h2>
+                        <span id="pack-daily-limit-badge" class="bg-slate-900 text-amber-300 font-black text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap">
                             本日の残り: 2 / 2 パック
                         </span>
-                        <button onclick="resetDailyPackForAdmin()" class="online-admin-only hidden bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-[11px] px-2.5 py-1 rounded-lg transition cursor-pointer">
-                            <i class="fa-solid fa-rotate-left mr-1"></i>回数リセット(管理者)
+                        <button onclick="resetDailyPackForAdmin()" class="online-admin-only hidden bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-[10px] sm:text-[11px] px-2 py-0.5 rounded-lg transition cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-rotate-left mr-1"></i>回数リセット
                         </button>
                     </div>
-                    <div id="pack-prob-badges" class="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-xs font-bold"></div>
+                    <div id="pack-prob-badges" class="flex flex-wrap items-center gap-1 text-[9px] sm:text-xs font-bold"></div>
                 </div>
 
                 <!-- 中央：パック開封ステージ -->
                 <div class="flex-1 min-h-0 glass-panel rounded-3xl p-3 sm:p-5 flex flex-col items-center justify-center relative overflow-hidden">
                     <!-- 未開封状態：ブースターパック本体 -->
-                    <div id="pack-closed-stage" class="flex flex-col items-center justify-center gap-3.5 text-center">
-                        <div id="booster-pack-visual" onclick="openBoosterPack()" class="animate-pack-idle cursor-pointer relative w-52 sm:w-60 h-72 sm:h-80 rounded-2xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-300/80 shadow-2xl flex flex-col justify-between items-center text-white select-none overflow-hidden group">
-                            <!-- 上部クリンプ圧着シール -->
-                            <div class="w-full h-4 pack-crimp-top border-b border-amber-300/40 shrink-0"></div>
-
-                            <!-- メタリック斜め光沢 -->
+                    <div id="pack-closed-stage" class="flex flex-col items-center justify-center gap-3 text-center">
+                        <div id="booster-pack-visual" onclick="openBoosterPack()" class="animate-pack-idle cursor-pointer relative w-44 sm:w-60 h-60 sm:h-80 rounded-2xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-300/80 shadow-2xl flex flex-col justify-between items-center text-white select-none overflow-hidden group">
+                            <div class="w-full h-3.5 sm:h-4 pack-crimp-top border-b border-amber-300/40 shrink-0"></div>
                             <div class="absolute inset-0 bg-gradient-to-tr from-cyan-500/10 via-white/15 to-amber-400/15 pointer-events-none"></div>
 
-                            <div class="w-full px-4 pt-1 flex items-center justify-between text-[9px] font-num font-bold tracking-widest text-cyan-300 relative z-10">
+                            <div class="w-full px-3.5 pt-1 flex items-center justify-between text-[9px] font-num font-bold tracking-widest text-cyan-300 relative z-10">
                                 <span>5 CARDS</span>
                                 <span class="text-amber-300">VOL.01</span>
                             </div>
 
-                            <!-- 中央：5すくみオーブクレスト＆カードエンブレム -->
-                            <div class="relative w-32 h-32 flex items-center justify-center group-hover:scale-105 transition z-10">
+                            <div class="relative w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center group-hover:scale-105 transition z-10">
                                 <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-[0_6px_16px_rgba(251,191,36,0.45)]" fill="none">
                                     <circle cx="70" cy="70" r="56" stroke="url(#packRingGrad)" stroke-width="2.5" stroke-dasharray="8 5"/>
                                     <circle cx="70" cy="70" r="44" fill="#090d16" stroke="#fbbf24" stroke-width="2"/>
-                                    <!-- 5属性の星点 -->
                                     <circle cx="70" cy="14" r="5" fill="#a855f7" stroke="#fff" stroke-width="1.5"/>
                                     <circle cx="17" cy="53" r="5" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/>
                                     <circle cx="37" cy="115" r="5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
                                     <circle cx="103" cy="115" r="5" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
                                     <circle cx="123" cy="53" r="5" fill="#06b6d4" stroke="#fff" stroke-width="1.5"/>
-                                    <!-- 中央デュエルカード紋章 -->
                                     <rect x="47" y="42" width="28" height="42" rx="4" transform="rotate(-14 61 63)" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/>
                                     <rect x="64" y="42" width="28" height="42" rx="4" transform="rotate(12 78 63)" fill="#0f172a" stroke="#fbbf24" stroke-width="2.2"/>
                                     <path d="M70 50L73.5 59.5L83 63L73.5 66.5L70 76L66.5 66.5L57 63L66.5 59.5L70 50Z" fill="#fde047"/>
@@ -546,20 +546,18 @@
                                 </svg>
                             </div>
 
-                            <div class="text-center px-3 pb-1 relative z-10">
-                                <div class="inline-block bg-amber-400/20 border border-amber-300/50 text-amber-200 font-num font-bold text-[9px] tracking-widest px-2.5 py-0.5 rounded-full mb-1">
+                            <div class="text-center px-2.5 pb-1 relative z-10">
+                                <div class="inline-block bg-amber-400/20 border border-amber-300/50 text-amber-200 font-num font-bold text-[8px] sm:text-[9px] tracking-widest px-2 py-0.5 rounded-full mb-0.5">
                                     PACHIMON CARD
                                 </div>
-                                <div class="font-heading font-black text-base sm:text-lg tracking-wide text-white drop-shadow">第1弾 拡張パック</div>
-                                <div id="pack-visual-caption" class="text-[11px] font-bold text-cyan-300 mt-0.5">タップして5枚開封！</div>
+                                <div class="font-heading font-black text-sm sm:text-lg tracking-wide text-white drop-shadow">第1弾 拡張パック</div>
+                                <div id="pack-visual-caption" class="text-[10px] sm:text-[11px] font-bold text-cyan-300 mt-0.5">タップして5枚開封！</div>
                             </div>
 
-                            <!-- 下部クリンプ圧着シール -->
-                            <div class="w-full h-4 pack-crimp-bottom border-t border-amber-300/40 shrink-0"></div>
+                            <div class="w-full h-3.5 sm:h-4 pack-crimp-bottom border-t border-amber-300/40 shrink-0"></div>
 
-                            <!-- 上限到達時のロックオーバーレイ -->
                             <div id="pack-locked-overlay" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-[2px] flex-col items-center justify-center p-4 text-center z-20">
-                                <div class="w-12 h-12 rounded-full bg-rose-500/20 border border-rose-400 text-rose-300 flex items-center justify-center text-xl mb-2">
+                                <div class="w-11 h-11 rounded-full bg-rose-500/20 border border-rose-400 text-rose-300 flex items-center justify-center text-lg mb-2">
                                     <i class="fa-solid fa-lock"></i>
                                 </div>
                                 <div class="font-heading font-black text-sm text-white">本日の開封終了</div>
@@ -567,27 +565,27 @@
                             </div>
                         </div>
 
-                        <button id="btn-open-pack-main" onclick="openBoosterPack()" class="bg-gradient-to-r from-amber-500 to-rose-500 hover:brightness-105 text-white font-heading font-black text-sm sm:text-base px-8 py-3.5 rounded-2xl shadow-lg transition cursor-pointer">
-                            <i class="fa-solid fa-bolt mr-2"></i>パックを開封する！（本日残り 2 / 2 回）
+                        <button id="btn-open-pack-main" onclick="openBoosterPack()" class="bg-gradient-to-r from-amber-500 to-rose-500 hover:brightness-105 text-white font-heading font-black text-xs sm:text-base px-6 sm:px-8 py-3 rounded-2xl shadow-lg transition cursor-pointer">
+                            <i class="fa-solid fa-bolt mr-1.5"></i>パックを開封する！（本日残り 2 / 2 回）
                         </button>
-                        <p id="pack-reset-hint" class="text-[11px] font-bold text-slate-500">
+                        <p id="pack-reset-hint" class="text-[10px] sm:text-[11px] font-bold text-slate-500">
                             ※1日2パックまで開封できます（毎日 0:00 に回数リセット）
                         </p>
                     </div>
 
                     <!-- 開封後状態：縦に連なる5枚のスワイプステージ ＆ 一覧切替 -->
                     <div id="pack-opened-stage" class="hidden w-full h-full flex-col items-center justify-between gap-2 min-h-0">
-                        <div class="shrink-0 w-full max-w-xl flex flex-wrap items-center justify-between gap-2 px-1">
-                            <div class="flex items-center gap-2">
-                                <span id="pack-progress-pill" class="bg-slate-900 text-amber-300 font-num font-bold text-xs px-3 py-1 rounded-full">
+                        <div class="shrink-0 w-full max-w-xl flex items-center justify-between gap-2 px-1">
+                            <div class="flex items-center gap-1.5">
+                                <span id="pack-progress-pill" class="bg-slate-900 text-amber-300 font-num font-bold text-[11px] sm:text-xs px-2.5 py-1 rounded-full whitespace-nowrap">
                                     CARD 1 / 5
                                 </span>
-                                <span class="text-[11px] sm:text-xs font-bold text-slate-600">
-                                    <i class="fa-solid fa-arrows-left-right text-indigo-600 mr-1"></i>左右スワイプでカード送り
+                                <span class="text-[10px] sm:text-xs font-bold text-slate-600 truncate">
+                                    <i class="fa-solid fa-arrows-left-right text-indigo-600 mr-1"></i>スワイプでカード送り
                                 </span>
                             </div>
-                            <button id="pack-toggle-view-btn" onclick="togglePackViewMode()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-bold text-xs px-3 py-1 rounded-xl shadow-sm transition cursor-pointer">
-                                <i class="fa-solid fa-grip text-indigo-600 mr-1"></i>5枚まとめて見る
+                            <button id="pack-toggle-view-btn" onclick="togglePackViewMode()" class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-bold text-[11px] sm:text-xs px-2.5 py-1 rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap shrink-0">
+                                <i class="fa-solid fa-grip text-indigo-600 mr-1"></i>一覧表示
                             </button>
                         </div>
 
@@ -597,7 +595,7 @@
                                 <i class="fa-solid fa-chevron-left"></i>
                             </button>
 
-                            <div id="pack-stack-container" class="relative w-52 sm:w-60 h-[290px] sm:h-[330px] max-h-full"></div>
+                            <div id="pack-stack-container" class="relative w-48 sm:w-60 h-[260px] sm:h-[330px] max-h-full"></div>
 
                             <button onclick="stepPackCard(1)" id="pack-next-btn" aria-label="次のカード" class="hidden sm:flex w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-800 border border-slate-200 shadow-md items-center justify-center ml-4 transition cursor-pointer z-20">
                                 <i class="fa-solid fa-chevron-right"></i>
@@ -608,14 +606,14 @@
                         <div id="pack-results-grid" class="hidden flex-1 min-h-0 w-full max-w-4xl grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-3 items-center justify-items-center overflow-y-auto inner-scroll p-1"></div>
 
                         <!-- 5枚インジケータードット ＆ 下部アクション -->
-                        <div class="shrink-0 flex flex-col items-center gap-2 w-full">
+                        <div class="shrink-0 flex flex-col items-center gap-1.5 w-full">
                             <div id="pack-dots-row" class="flex items-center gap-2"></div>
-                            <div class="flex flex-wrap items-center justify-center gap-2.5">
-                                <button id="btn-open-another-pack" onclick="openBoosterPack()" class="bg-gradient-to-r from-amber-500 to-rose-500 hover:brightness-105 text-white font-heading font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition cursor-pointer">
-                                    <i class="fa-solid fa-rotate-right mr-1.5"></i>もう1パック開封（残り 1 回）
+                            <div class="flex flex-wrap items-center justify-center gap-2">
+                                <button id="btn-open-another-pack" onclick="openBoosterPack()" class="bg-gradient-to-r from-amber-500 to-rose-500 hover:brightness-105 text-white font-heading font-black text-[11px] sm:text-sm px-4 py-2 rounded-xl shadow-md transition cursor-pointer whitespace-nowrap">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i>もう1パック開封
                                 </button>
-                                <button onclick="switchScreen('cards')" class="bg-slate-900 hover:bg-slate-800 text-white font-heading font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition cursor-pointer">
-                                    <i class="fa-solid fa-book-bookmark text-cyan-300 mr-1.5"></i>所持コレクションを見る
+                                <button onclick="switchScreen('cards')" class="bg-slate-900 hover:bg-slate-800 text-white font-heading font-black text-[11px] sm:text-sm px-4 py-2 rounded-xl shadow-md transition cursor-pointer whitespace-nowrap">
+                                    <i class="fa-solid fa-book-bookmark text-cyan-300 mr-1"></i>図鑑を見る
                                 </button>
                             </div>
                         </div>
@@ -626,47 +624,45 @@
             <!-- ==========================================
                  SCREEN 2: デッキ編成画面 (DECK BUILDER)
             =========================================== -->
-            <section id="screen-deck" class="hidden h-full flex-col gap-2.5 min-h-0">
-                <div class="shrink-0 glass-panel rounded-2xl p-3 sm:p-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <div class="flex items-center gap-2.5">
-                            <span class="bg-slate-900 text-white font-num font-bold text-xs px-2.5 py-1 rounded-lg">MY DECK</span>
-                            <h2 class="font-heading font-black text-sm sm:text-base text-slate-900">
-                                枚数: <span id="deck-count-text" class="font-num text-lg text-indigo-600">0</span> / 7枚
+            <section id="screen-deck" class="hidden h-full flex-col gap-2 min-h-0">
+                <div class="shrink-0 glass-panel rounded-2xl p-2.5 sm:p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                        <div class="flex items-center gap-2 text-xs sm:text-base">
+                            <span class="bg-slate-900 text-white font-num font-bold text-[10px] sm:text-xs px-2 py-0.5 rounded-md whitespace-nowrap">DECK</span>
+                            <h2 class="font-heading font-black text-slate-900 whitespace-nowrap">
+                                <span id="deck-count-text" class="font-num text-base sm:text-lg text-indigo-600">0</span> / 7枚
                             </h2>
                             <span class="text-slate-300">|</span>
-                            <div class="text-sm sm:text-base font-heading font-black text-slate-900">
-                                合計戦闘力: <span id="deck-power-text" class="font-num text-lg text-emerald-600">0</span> / 25000
+                            <div class="font-heading font-black text-slate-900 whitespace-nowrap">
+                                戦闘力 <span id="deck-power-text" class="font-num text-base sm:text-lg text-emerald-600">0</span> / 25000
                             </div>
                         </div>
 
                         <div class="flex items-center gap-1.5">
-                            <button onclick="autoBuildDeck()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs px-3 py-1.5 rounded-xl transition cursor-pointer">
-                                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>おまかせ編成
+                            <button onclick="autoBuildDeck()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px] sm:text-xs px-2.5 py-1 rounded-xl transition cursor-pointer whitespace-nowrap">
+                                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>おまかせ
                             </button>
-                            <button onclick="clearDeck()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3 py-1.5 rounded-xl transition cursor-pointer">
+                            <button onclick="clearDeck()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] sm:text-xs px-2.5 py-1 rounded-xl transition cursor-pointer whitespace-nowrap">
                                 クリア
                             </button>
                         </div>
                     </div>
 
-                    <!-- 合計戦闘力2500ゲージ -->
-                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
+                    <!-- 合計戦闘力25000ゲージ -->
+                    <div class="w-full h-1.5 sm:h-2 bg-slate-200 rounded-full overflow-hidden mb-2">
                         <div id="deck-power-meter" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 transition-all duration-300" style="width: 0%"></div>
                     </div>
 
                     <!-- 7枚スロット横並び -->
-                    <div id="deck-slots-row" class="grid grid-cols-7 gap-1.5 sm:gap-2.5"></div>
+                    <div id="deck-slots-row" class="grid grid-cols-7 gap-1 sm:gap-2.5"></div>
                 </div>
 
                 <!-- 下部：カードプール一覧 -->
-                <div class="flex-1 min-h-0 glass-panel rounded-2xl p-3 sm:p-4 flex flex-col">
-                    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-black text-slate-700">タップしてデッキに追加（戦闘力25000超えのカードは選択不可）</span>
-                        </div>
-                        <select id="deck-attr-filter" onchange="renderDeckBuilder()" class="bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 px-3 py-1.5 focus:outline-none">
-                            <option value="ALL">すべての5すくみ属性</option>
+                <div class="flex-1 min-h-0 glass-panel rounded-2xl p-2.5 sm:p-4 flex flex-col">
+                    <div class="shrink-0 flex items-center justify-between gap-2 mb-2">
+                        <span class="text-[10px] sm:text-xs font-black text-slate-700 truncate">タップで追加（25000以下まで）</span>
+                        <select id="deck-attr-filter" onchange="renderDeckBuilder()" class="bg-white border border-slate-200 rounded-xl text-[11px] sm:text-xs font-bold text-slate-800 px-2.5 py-1 focus:outline-none shrink-0">
+                            <option value="ALL">すべての属性</option>
                             <option value="ゲーム">🎮 ゲーム</option>
                             <option value="怪物">👾 怪物</option>
                             <option value="学校">🏫 学校</option>
@@ -675,90 +671,90 @@
                         </select>
                     </div>
 
-                    <div id="deck-pool-grid" class="flex-1 min-h-0 overflow-y-auto inner-scroll grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 pr-1"></div>
+                    <div id="deck-pool-grid" class="flex-1 min-h-0 overflow-y-auto inner-scroll grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-2.5 pr-1"></div>
                 </div>
             </section>
 
             <!-- ==========================================
                  SCREEN 3: 所持カードコレクション＆図鑑 (CARDS)
             =========================================== -->
-            <section id="screen-cards" class="hidden h-full flex-col gap-2.5 min-h-0">
-                <div class="shrink-0 glass-panel rounded-2xl p-3 sm:px-5 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-3">
+            <section id="screen-cards" class="hidden h-full flex-col gap-2 min-h-0">
+                <div class="shrink-0 glass-panel rounded-2xl p-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                         <div>
-                            <h2 id="cards-screen-heading" class="font-heading font-black text-base sm:text-lg text-slate-900">持っているカードコレクション</h2>
-                            <p id="cards-collection-summary" class="text-[11px] font-bold text-indigo-700">収集状況を読み込み中...</p>
+                            <h2 id="cards-screen-heading" class="font-heading font-black text-sm sm:text-lg text-slate-900">持っているカード</h2>
+                            <p id="cards-collection-summary" class="text-[10px] sm:text-[11px] font-bold text-indigo-700">読み込み中...</p>
                         </div>
-                        <div class="inline-flex bg-slate-200/80 p-1 rounded-xl border border-slate-300/60 text-xs font-black">
-                            <button id="tab-collection-owned" onclick="setCollectionViewMode('OWNED')" class="px-3 py-1 rounded-lg bg-slate-900 text-white shadow-sm transition cursor-pointer">
-                                所持カードのみ
+                        <div class="inline-flex bg-slate-200/80 p-0.5 rounded-xl border border-slate-300/60 text-[11px] sm:text-xs font-black">
+                            <button id="tab-collection-owned" onclick="setCollectionViewMode('OWNED')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-sm transition cursor-pointer whitespace-nowrap">
+                                所持のみ
                             </button>
-                            <button id="tab-collection-all" onclick="setCollectionViewMode('ALL')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                            <button id="tab-collection-all" onclick="setCollectionViewMode('ALL')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
                                 全カード図鑑
                             </button>
                         </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="openOnlineCardEditorModal()" class="online-admin-only hidden bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-black text-xs px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
-                            <i class="fa-solid fa-plus mr-1"></i>新キャラを追加
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="openOnlineCardEditorModal()" class="online-admin-only hidden bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-black text-[11px] sm:text-xs px-3 py-1.5 rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap">
+                            <i class="fa-solid fa-plus mr-1"></i>キャラ追加
                         </button>
-                        <select id="cards-attr-filter" onchange="renderCardsScreen()" class="bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 px-3 py-2 focus:outline-none">
+                        <select id="cards-attr-filter" onchange="renderCardsScreen()" class="bg-white border border-slate-200 rounded-xl text-[11px] sm:text-xs font-bold text-slate-800 px-2.5 py-1.5 focus:outline-none">
                             <option value="ALL">すべての属性</option>
-                            <option value="ゲーム">🎮 ゲーム（＞怪物）</option>
-                            <option value="怪物">👾 怪物（＞学校）</option>
-                            <option value="学校">🏫 学校（＞動物）</option>
-                            <option value="動物">🐾 動物（＞アニメビデオ）</option>
-                            <option value="アニメビデオ">🎬 アニメビデオ（＞ゲーム）</option>
+                            <option value="ゲーム">🎮 ゲーム</option>
+                            <option value="怪物">👾 怪物</option>
+                            <option value="学校">🏫 学校</option>
+                            <option value="動物">🐾 動物</option>
+                            <option value="アニメビデオ">🎬 アニメビデオ</option>
                         </select>
                     </div>
                 </div>
 
-                <div id="cards-all-grid" class="flex-1 min-h-0 overflow-y-auto inner-scroll glass-panel rounded-2xl p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+                <div id="cards-all-grid" class="flex-1 min-h-0 overflow-y-auto inner-scroll glass-panel rounded-2xl p-2.5 sm:p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3"></div>
             </section>
 
             <!-- ==========================================
                  SCREEN 4: 戦争ルール・同時オープンバトル画面 (BATTLE)
             =========================================== -->
-            <section id="screen-battle" class="hidden h-full flex-col justify-between gap-2 min-h-0">
+            <section id="screen-battle" class="hidden h-full flex-col justify-between gap-1.5 sm:gap-2 min-h-0">
                 <!-- バトル上部バー -->
-                <div class="shrink-0 glass-panel rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-black text-sm">
+                <div class="shrink-0 glass-panel rounded-2xl px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center justify-between gap-1.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xs sm:text-sm shrink-0">
                             <i class="fa-solid fa-user-ninja"></i>
                         </div>
-                        <div>
-                            <div class="flex items-center gap-1.5">
-                                <span id="battle-opp-name" class="font-heading font-black text-xs sm:text-sm text-slate-900">CPUライバル</span>
-                                <span id="battle-mode-badge" class="bg-slate-900 text-white font-num text-[10px] px-2 py-0.5 rounded">CPU</span>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1">
+                                <span id="battle-opp-name" class="font-heading font-black text-xs sm:text-sm text-slate-900 truncate max-w-[85px] sm:max-w-none">CPUライバル</span>
+                                <span id="battle-mode-badge" class="bg-slate-900 text-white font-num text-[9px] px-1.5 py-0.5 rounded shrink-0">CPU</span>
                             </div>
-                            <div class="text-[11px] font-bold text-slate-500">残り手札: <span id="battle-opp-remain" class="font-num text-slate-800">7</span>枚</div>
+                            <div class="text-[10px] font-bold text-slate-500 whitespace-nowrap">手札: <span id="battle-opp-remain" class="font-num text-slate-800">7</span>枚</div>
                         </div>
                     </div>
 
                     <!-- 中央スコアボード -->
-                    <div class="flex items-center gap-2 sm:gap-4 bg-slate-900 text-white px-3.5 py-1.5 rounded-xl shadow-sm">
+                    <div class="flex items-center gap-2 sm:gap-4 bg-slate-900 text-white px-2.5 sm:px-3.5 py-1 rounded-xl shadow-sm shrink-0">
                         <div class="text-center">
-                            <span class="block text-[9px] text-cyan-300 font-num font-bold">YOU WIN</span>
-                            <span id="battle-my-wins" class="font-num font-bold text-lg sm:text-xl leading-none">0</span>
+                            <span class="block text-[8px] sm:text-[9px] text-cyan-300 font-num font-bold">YOU</span>
+                            <span id="battle-my-wins" class="font-num font-bold text-base sm:text-xl leading-none">0</span>
                         </div>
-                        <div class="text-xs font-num font-bold text-slate-400">
-                            ROUND <span id="battle-round-num" class="text-amber-300">1</span>/<span id="battle-round-max">7</span>
+                        <div class="text-[10px] sm:text-xs font-num font-bold text-slate-400 whitespace-nowrap">
+                            R<span id="battle-round-num" class="text-amber-300">1</span>/<span id="battle-round-max">7</span>
                         </div>
                         <div class="text-center">
-                            <span class="block text-[9px] text-rose-300 font-num font-bold">OPP WIN</span>
-                            <span id="battle-opp-wins" class="font-num font-bold text-lg sm:text-xl leading-none">0</span>
+                            <span class="block text-[8px] sm:text-[9px] text-rose-300 font-num font-bold">OPP</span>
+                            <span id="battle-opp-wins" class="font-num font-bold text-base sm:text-xl leading-none">0</span>
                         </div>
                     </div>
 
-                    <button onclick="confirmSurrender()" class="bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">
+                    <button onclick="confirmSurrender()" class="bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 px-2 sm:px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition cursor-pointer whitespace-nowrap shrink-0">
                         <i class="fa-solid fa-flag mr-1"></i>降参
                     </button>
                 </div>
 
                 <!-- バトル中央アリーナ -->
-                <div class="flex-1 min-h-0 glass-panel rounded-3xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden">
+                <div class="flex-1 min-h-0 glass-panel rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 flex flex-col justify-between relative overflow-hidden">
                     <div class="shrink-0 text-center">
-                        <span id="battle-status-banner" class="inline-flex items-center gap-2 bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-sm">
+                        <span id="battle-status-banner" class="inline-flex items-center gap-1.5 bg-slate-900 text-white text-[11px] sm:text-sm font-bold px-3 sm:px-4 py-1 rounded-full shadow-sm max-w-full truncate">
                             手札から1枚選んで裏向きにセットしよう！
                         </span>
                     </div>
@@ -767,40 +763,40 @@
                     <div class="flex-1 min-h-0 grid grid-cols-11 items-center justify-items-center gap-1 sm:gap-3 my-1">
                         <!-- 自分側のカード -->
                         <div class="col-span-5 w-full h-full flex flex-col items-center justify-center min-h-0">
-                            <span class="text-[10px] font-num font-bold text-cyan-700 mb-1">YOUR CARD</span>
-                            <div id="arena-my-slot" class="w-36 sm:w-44 h-48 sm:h-60 max-h-full"></div>
-                            <div id="arena-my-calc" class="h-6 mt-1 flex items-center justify-center text-xs font-bold"></div>
+                            <span class="text-[9px] sm:text-[10px] font-num font-bold text-cyan-700 mb-0.5">YOUR CARD</span>
+                            <div id="arena-my-slot" class="w-28 sm:w-44 h-40 sm:h-60 max-h-full"></div>
+                            <div id="arena-my-calc" class="h-5 mt-0.5 flex items-center justify-center text-[11px] sm:text-xs font-bold whitespace-nowrap"></div>
                         </div>
 
                         <!-- 中央 VS -->
                         <div class="col-span-1 flex flex-col items-center justify-center">
-                            <div id="arena-vs-badge" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-slate-900 text-white font-num font-bold text-xs sm:text-sm flex items-center justify-center shadow-md">
+                            <div id="arena-vs-badge" class="w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-slate-900 text-white font-num font-bold text-[10px] sm:text-sm flex items-center justify-center shadow-md">
                                 VS
                             </div>
-                            <div id="arena-affinity-arrow" class="mt-1.5 text-center text-[10px] font-black text-indigo-600 whitespace-nowrap"></div>
+                            <div id="arena-affinity-arrow" class="mt-1 text-center text-[9px] sm:text-[10px] font-black text-indigo-600 whitespace-nowrap"></div>
                         </div>
 
                         <!-- 相手側のカード -->
                         <div class="col-span-5 w-full h-full flex flex-col items-center justify-center min-h-0">
-                            <span class="text-[10px] font-num font-bold text-rose-700 mb-1">OPPONENT</span>
-                            <div id="arena-opp-slot" class="w-36 sm:w-44 h-48 sm:h-60 max-h-full"></div>
-                            <div id="arena-opp-calc" class="h-6 mt-1 flex items-center justify-center text-xs font-bold"></div>
+                            <span class="text-[9px] sm:text-[10px] font-num font-bold text-rose-700 mb-0.5">OPPONENT</span>
+                            <div id="arena-opp-slot" class="w-28 sm:w-44 h-40 sm:h-60 max-h-full"></div>
+                            <div id="arena-opp-calc" class="h-5 mt-0.5 flex items-center justify-center text-[11px] sm:text-xs font-bold whitespace-nowrap"></div>
                         </div>
                     </div>
 
                     <!-- 中央アクションボタン -->
-                    <div class="shrink-0 flex justify-center h-10 items-center" id="battle-action-bar"></div>
+                    <div class="shrink-0 flex justify-center h-9 sm:h-10 items-center" id="battle-action-bar"></div>
                 </div>
 
                 <!-- バトル下部：自分の手札ドック -->
-                <div class="shrink-0 glass-panel rounded-2xl p-2.5 sm:p-3">
-                    <div class="flex items-center justify-between mb-1.5 px-1">
-                        <span class="text-[11px] font-black text-slate-700">
+                <div class="shrink-0 glass-panel rounded-2xl p-2 sm:p-3">
+                    <div class="flex items-center justify-between mb-1 px-1">
+                        <span class="text-[10px] sm:text-[11px] font-black text-slate-700 whitespace-nowrap">
                             <i class="fa-solid fa-cards text-indigo-600 mr-1"></i>あなたの手札（タップで選択）
                         </span>
-                        <span class="text-[11px] font-bold text-slate-500" id="battle-my-remain-text">残り 7 枚</span>
+                        <span class="text-[10px] sm:text-[11px] font-bold text-slate-500 whitespace-nowrap" id="battle-my-remain-text">残り 7 枚</span>
                     </div>
-                    <div id="battle-hand-row" class="flex items-center gap-2 overflow-x-auto inner-scroll pb-1 min-h-[96px]"></div>
+                    <div id="battle-hand-row" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto inner-scroll pb-0.5 min-h-[86px] sm:min-h-[96px]"></div>
                 </div>
             </section>
 
@@ -813,19 +809,19 @@
 
     <!-- 1. 5すくみ相性相関図モーダル -->
     <div id="modal-affinity" onclick="closeModal('modal-affinity')" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+        <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-100">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="font-heading font-black text-lg text-slate-900">5すくみ属性相性ルール</h3>
+                <h3 class="font-heading font-black text-base sm:text-lg text-slate-900">5すくみ属性相性ルール</h3>
                 <button onclick="closeModal('modal-affinity')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <p class="text-xs font-bold text-slate-600 mb-4 leading-relaxed">
+            <p class="text-xs font-bold text-slate-600 mb-3 leading-relaxed">
                 矢印の向きに対して<span class="text-rose-600 font-black">有利（戦闘力 1.25倍）</span>、逆向きは<span class="text-blue-600 font-black">不利（戦闘力 0.75倍）</span>になります。
             </p>
 
-            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex items-center justify-center">
-                <svg viewBox="0 0 320 290" class="w-full max-w-[290px] h-auto">
+            <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 flex items-center justify-center">
+                <svg viewBox="0 0 320 290" class="w-full max-w-[270px] h-auto">
                     <defs>
                         <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
                             <path d="M0,0 L8,4 L0,8 Z" fill="#4f46e5" />
@@ -860,7 +856,7 @@
                 </svg>
             </div>
 
-            <div class="mt-4 bg-indigo-50 rounded-xl p-3 text-xs font-bold text-indigo-950 space-y-1">
+            <div class="mt-3 bg-indigo-50 rounded-xl p-3 text-xs font-bold text-indigo-950 space-y-1">
                 <div>・デッキ条件：<span class="font-black">最大7枚 ／ 合計戦闘力 25000以下</span></div>
                 <div>・勝敗方法：裏向きで1枚出し、同時にめくって計算後の戦闘力が高い方が1勝！</div>
             </div>
@@ -871,7 +867,7 @@
     <div id="modal-card-detail" onclick="closeModal('modal-card-detail')" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div onclick="event.stopPropagation()" class="max-w-xs w-full">
             <div id="card-detail-body"></div>
-            <button onclick="closeModal('modal-card-detail')" class="mt-4 w-full bg-white hover:bg-slate-100 text-slate-900 font-heading font-black py-3 rounded-2xl shadow-lg transition cursor-pointer">
+            <button onclick="closeModal('modal-card-detail')" class="mt-3.5 w-full bg-white hover:bg-slate-100 text-slate-900 font-heading font-black py-3 rounded-2xl shadow-lg transition cursor-pointer">
                 閉じる
             </button>
         </div>
@@ -879,9 +875,9 @@
 
     <!-- 3. オンライン合言葉対戦モーダル -->
     <div id="modal-online" onclick="closeModal('modal-online')" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="font-heading font-black text-lg text-slate-900">オンライン合言葉対戦</h3>
+                <h3 class="font-heading font-black text-base sm:text-lg text-slate-900">オンライン合言葉対戦</h3>
                 <button onclick="closeModal('modal-online')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -915,14 +911,14 @@
 
     <!-- 4. バトル終了リザルトモーダル -->
     <div id="modal-result" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center space-y-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl text-center space-y-3.5">
             <div id="result-badge" class="inline-block px-4 py-1 rounded-full text-xs font-num font-bold tracking-widest uppercase">
                 BATTLE RESULT
             </div>
             <h2 id="result-title" class="font-heading font-black text-3xl sm:text-4xl text-slate-900">VICTORY!</h2>
             <p id="result-subtitle" class="text-xs sm:text-sm font-bold text-slate-600"></p>
 
-            <div class="bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-around">
+            <div class="bg-slate-900 text-white rounded-2xl p-3.5 flex items-center justify-around">
                 <div>
                     <span class="block text-[10px] text-cyan-300 font-num font-bold">YOU</span>
                     <span id="result-my-wins" class="font-num font-bold text-3xl">0</span>
@@ -936,7 +932,7 @@
                 </div>
             </div>
 
-            <div id="result-history-list" class="max-h-40 overflow-y-auto inner-scroll bg-slate-50 rounded-2xl p-2.5 space-y-1.5 text-left text-xs border border-slate-200"></div>
+            <div id="result-history-list" class="max-h-36 overflow-y-auto inner-scroll bg-slate-50 rounded-2xl p-2.5 space-y-1.5 text-left text-xs border border-slate-200"></div>
 
             <div class="grid grid-cols-2 gap-2.5 pt-1">
                 <button onclick="rematchBattle()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-black py-3 rounded-xl text-sm shadow transition cursor-pointer">
@@ -1143,14 +1139,14 @@
                 success: 'bg-emerald-600 text-white border-emerald-200',
                 error: 'bg-rose-600 text-white border-rose-200'
             };
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-black transition-all duration-300 ${styles[type] || styles.info}`;
+            toast.className = `pointer-events-auto flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border shadow-xl text-xs font-black transition-all duration-300 ${styles[type] || styles.info}`;
             toast.innerHTML = `<i class="fa-solid fa-bolt shrink-0"></i><span>${escapeHTML(message)}</span>`;
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
                 toast.style.transform = 'translateX(16px)';
                 setTimeout(() => toast.remove(), 280);
-            }, 3200);
+            }, 3000);
         }
         window.showToast = showToast;
 
@@ -1232,7 +1228,7 @@
 
         // カードイラスト描画
         function renderCardArtwork(card, size = 'md') {
-            const emojiSize = size === 'sm' ? 'text-2xl' : (size === 'lg' ? 'text-6xl' : 'text-4xl');
+            const emojiSize = size === 'sm' ? 'text-2xl' : (size === 'lg' ? 'text-5xl sm:text-6xl' : 'text-4xl');
             const fallbackEmoji = escapeHTML(card.emoji || '👾');
             if (card.imageUrl) {
                 return `<img src="${card.imageUrl}" alt="${escapeHTML(card.name)}" onerror="this.onerror=null; this.outerHTML='<span class=\\'${emojiSize} drop-shadow-md select-none\\'>${fallbackEmoji}</span>';" class="w-full h-full object-cover">`;
@@ -1255,12 +1251,12 @@
 
             return `
                 <div class="tcg-card-shell ${frameCls} ${extraCls} ${auraCls} p-1.5 flex flex-col justify-between overflow-hidden select-none">
-                    <div class="bg-white/95 rounded-[11px] p-1.5 sm:p-2 flex-1 flex flex-col justify-between min-h-0">
+                    <div class="bg-white/95 rounded-[10px] p-1.5 sm:p-2 flex-1 flex flex-col justify-between min-h-0">
                         <div class="flex items-center justify-between gap-1 mb-1">
                             <span class="${meta.badge} border font-black px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] truncate">
                                 ${meta.icon} ${escapeHTML(card.attr)}
                             </span>
-                            <span class="bg-slate-900 text-amber-300 font-num font-bold px-1.5 py-0.5 rounded text-[11px] sm:text-xs shrink-0">
+                            <span class="bg-slate-900 text-amber-300 font-num font-bold px-1.5 py-0.5 rounded text-[10px] sm:text-xs shrink-0">
                                 ${card.power}
                             </span>
                         </div>
@@ -1302,10 +1298,14 @@
                 if (!sec) return;
                 if (name === screenName) {
                     sec.classList.remove('hidden');
-                    sec.classList.add(name === 'home' ? 'grid' : 'flex');
+                    if (name === 'home') {
+                        sec.classList.add('flex', 'lg:grid');
+                    } else {
+                        sec.classList.add('flex');
+                    }
                 } else {
                     sec.classList.add('hidden');
-                    sec.classList.remove('grid', 'flex');
+                    sec.classList.remove('grid', 'lg:grid', 'flex');
                 }
             });
 
@@ -1331,7 +1331,7 @@
             else if (gameState.currentScreen === 'cards') renderCardsScreen();
         }
 
-        // ホーム画面描画
+        // ホーム画面描画（スマホでは横並びコンパクトカード、PCでは大型ショーケースカードで絶対に被らない）
         function renderHomeScreen() {
             const deckCards = getDeckCards();
             const totalPower = getDeckTotalPower(deckCards);
@@ -1362,19 +1362,47 @@
                 || gameState.allCards[0];
 
             if (showcaseCard) {
+                const meta = ATTR_META[showcaseCard.attr] || ATTR_META['ゲーム'];
+                const rarity = getCardRarityBadge(showcaseCard.power);
+                const roleLabel = deckCards.length > 0 ? 'DECK ACE // デッキエース' : 'PICKUP // 所持エース';
+
                 showcaseEl.innerHTML = `
-                    <div onclick="openCardDetailModal('${showcaseCard.id}')" class="w-40 sm:w-44 h-56 sm:h-60 animate-float-card cursor-pointer">
-                        ${buildFullCardHtml(showcaseCard, { extraCls: 'w-full h-full', artSize: 'lg' })}
+                    <!-- スマホ用（lg未満）：横型ワイドショーケース（見出しと絶対に被らない） -->
+                    <div onclick="openCardDetailModal('${showcaseCard.id}')" class="lg:hidden w-full bg-gradient-to-r from-slate-50 via-white to-indigo-50/70 border border-slate-200/90 rounded-2xl p-2.5 flex items-center gap-3 shadow-sm cursor-pointer active:scale-[0.99] transition">
+                        <div class="w-16 h-20 rounded-xl ${meta.artBg} card-art-grid border-2 ${showcaseCard.isHolo || showcaseCard.power > 9000 ? 'border-amber-400' : 'border-slate-300'} flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                            ${renderCardArtwork(showcaseCard, 'md')}
+                        </div>
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[9px] font-num font-bold text-indigo-600 tracking-wider">${roleLabel}</span>
+                                <span class="${rarity.cls} font-num font-bold text-[9px] px-1.5 py-0.5 rounded">${rarity.label}</span>
+                            </div>
+                            <div class="font-heading font-black text-base text-slate-900 truncate">${escapeHTML(showcaseCard.name)}</div>
+                            <div class="flex items-center gap-2">
+                                <span class="${meta.badge} border font-black px-2 py-0.5 rounded text-[10px] whitespace-nowrap">${meta.icon} ${escapeHTML(showcaseCard.attr)}</span>
+                                <span class="bg-slate-900 text-amber-300 font-num font-bold px-2 py-0.5 rounded text-xs whitespace-nowrap">PWR ${showcaseCard.power}</span>
+                            </div>
+                        </div>
+                        <div class="shrink-0 w-7 h-7 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        </div>
                     </div>
-                    <p class="mt-2 text-[11px] font-bold text-slate-500">タップでカード詳細を表示</p>
+
+                    <!-- PC用（lg以上）：縦型大型カードショーケース -->
+                    <div class="hidden lg:flex flex-col items-center justify-center">
+                        <div onclick="openCardDetailModal('${showcaseCard.id}')" class="w-44 h-60 animate-float-card cursor-pointer">
+                            ${buildFullCardHtml(showcaseCard, { extraCls: 'w-full h-full', artSize: 'lg' })}
+                        </div>
+                        <p class="mt-2 text-[11px] font-bold text-slate-500">タップでカード詳細を表示</p>
+                    </div>
                 `;
             } else {
                 showcaseEl.innerHTML = `
-                    <div class="text-center space-y-2 px-4">
-                        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-2xl mx-auto">
+                    <div class="text-center space-y-1.5 py-2 px-3">
+                        <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center text-lg sm:text-2xl mx-auto">
                             <i class="fa-solid fa-layer-group"></i>
                         </div>
-                        <p class="text-xs font-bold text-slate-500">
+                        <p class="text-[11px] sm:text-xs font-bold text-slate-500">
                             ${gameState.firebaseConnected ? 'パックを開封してカードを集めよう！' : 'Firebaseと同期中です...'}
                         </p>
                     </div>
@@ -1548,7 +1576,6 @@
             const merged = [...gameState.hpCards, ...gameState.onlineCards];
             gameState.allCards = merged;
 
-            // 存在しなくなったカードIDをデッキから除外
             const validIdSet = new Set(merged.map(c => c.id));
             const filteredDeck = gameState.deckCardIds.filter(id => validIdSet.has(id));
             if (filteredDeck.length !== gameState.deckCardIds.length) {
@@ -1556,7 +1583,6 @@
                 saveDeckIds(filteredDeck);
             }
 
-            // デッキに入っているカードや管理者が持つべきカードが未所持扱いにならないよう補正
             let ownedChanged = false;
             const deckCountMap = {};
             filteredDeck.forEach(id => {
@@ -1593,14 +1619,14 @@
 
             label.textContent = labelText;
             if (status === 'OK') {
-                btn.className = 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer';
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                btn.className = 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 h-8 px-2 sm:px-2.5 rounded-xl text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer whitespace-nowrap shrink-0';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
             } else if (status === 'SYNCING') {
-                btn.className = 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer';
-                dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+                btn.className = 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 h-8 px-2 sm:px-2.5 rounded-xl text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer whitespace-nowrap shrink-0';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0';
             } else {
-                btn.className = 'bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer';
-                dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                btn.className = 'bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 h-8 px-2 sm:px-2.5 rounded-xl text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer whitespace-nowrap shrink-0';
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
             }
         }
 
@@ -1615,7 +1641,7 @@
                 gameState.unsubOnlineCards = null;
             }
 
-            updateSyncStatusBadge('SYNCING', '同期中...');
+            updateSyncStatusBadge('SYNCING', '同期中');
 
             const hpCardsCol = collection(gameState.db, 'artifacts', gameState.appId, 'public', 'data', 'cards');
             const onlineCardsCol = collection(gameState.db, 'artifacts', gameState.appId, 'public', 'data', 'online_cards');
@@ -1635,7 +1661,7 @@
                 gameState.firebaseConnected = hpSyncOk || onlineSyncOk;
                 rebuildMergedCards();
                 if (gameState.firebaseConnected) {
-                    updateSyncStatusBadge('OK', `同期済 (${gameState.allCards.length}種)`);
+                    updateSyncStatusBadge('OK', `同期(${gameState.allCards.length})`);
                 } else {
                     updateSyncStatusBadge('ERR', '未接続');
                 }
@@ -1648,7 +1674,7 @@
                     .map(d => normalizeCardData(d.data(), d.id, 'HP'))
                     .sort((a, b) => a.createdAt - b.createdAt);
                 rebuildMergedCards();
-                updateSyncStatusBadge('OK', `同期済 (${gameState.allCards.length}種)`);
+                updateSyncStatusBadge('OK', `同期(${gameState.allCards.length})`);
             }, (err) => handleCollectionError('HP', err));
 
             gameState.unsubOnlineCards = onSnapshot(onlineCardsCol, (snap) => {
@@ -1658,7 +1684,7 @@
                     .map(d => normalizeCardData(d.data(), d.id, 'ONLINE'))
                     .sort((a, b) => a.createdAt - b.createdAt);
                 rebuildMergedCards();
-                updateSyncStatusBadge('OK', `同期済 (${gameState.allCards.length}種)`);
+                updateSyncStatusBadge('OK', `同期(${gameState.allCards.length})`);
             }, (err) => handleCollectionError('ONLINE', err));
         }
 
@@ -1722,20 +1748,20 @@
             const resetHint = document.getElementById('pack-reset-hint');
 
             if (isAdmin) {
-                if (homeBadge) homeBadge.textContent = '管理者モード: 無限開封OK';
+                if (homeBadge) homeBadge.textContent = '管理者: 無限開封OK';
                 if (homeMini) homeMini.textContent = '∞';
-                if (homeSub) homeSub.textContent = '管理者ログイン中のため回数制限なしでパックを開封できます！';
-                if (packBadge) packBadge.textContent = '管理者モード: 無限開封可能';
+                if (homeSub) homeSub.textContent = '管理者ログイン中のため回数制限なしで開封できます！';
+                if (packBadge) packBadge.textContent = '管理者: 無限開封OK';
                 if (resetHint) resetHint.textContent = '※管理者ログイン中は1日の開封制限なく何度でも開封できます';
             } else {
-                if (homeBadge) homeBadge.textContent = `本日の残り: ${rem} / ${DAILY_PACK_LIMIT} パック`;
+                if (homeBadge) homeBadge.textContent = `本日残り: ${rem} / ${DAILY_PACK_LIMIT}`;
                 if (homeMini) homeMini.textContent = `${rem} / ${DAILY_PACK_LIMIT}`;
                 if (homeSub) {
                     homeSub.textContent = rem > 0
-                        ? `1日${DAILY_PACK_LIMIT}パックまで開封可能！5枚入りパックをめくってカードを集めよう！`
-                        : '本日の2パックを開封済みです！所持コレクションを確認しよう！';
+                        ? `1日${DAILY_PACK_LIMIT}パックまで開封可能！5枚入りパックをめくろう！`
+                        : '本日の2パックを開封済みです！図鑑を確認しよう！';
                 }
-                if (packBadge) packBadge.textContent = `本日の残り: ${rem} / ${DAILY_PACK_LIMIT} パック`;
+                if (packBadge) packBadge.textContent = `本日残り: ${rem} / ${DAILY_PACK_LIMIT} パック`;
                 if (resetHint) resetHint.textContent = '※1日2パックまで開封できます（毎日 0:00 に回数リセット）';
             }
 
@@ -1744,22 +1770,22 @@
                     mainBtn.disabled = false;
                     mainBtn.classList.remove('opacity-50', 'cursor-not-allowed');
                     mainBtn.innerHTML = isAdmin
-                        ? `<i class="fa-solid fa-crown mr-2 text-amber-200"></i>パックを開封する！（管理者：無限開封）`
-                        : `<i class="fa-solid fa-bolt mr-2"></i>パックを開封する！（本日残り ${rem} / ${DAILY_PACK_LIMIT} 回）`;
+                        ? `<i class="fa-solid fa-crown mr-1.5 text-amber-200"></i>パックを開封！（管理者：無限）`
+                        : `<i class="fa-solid fa-bolt mr-1.5"></i>パックを開封！（残り ${rem} / ${DAILY_PACK_LIMIT} 回）`;
                 } else {
                     mainBtn.disabled = true;
                     mainBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                    mainBtn.innerHTML = `<i class="fa-solid fa-lock mr-2"></i>本日の開封上限（2回）に達しました`;
+                    mainBtn.innerHTML = `<i class="fa-solid fa-lock mr-1.5"></i>本日の開封上限（2回）に達しました`;
                 }
             }
 
             if (anotherBtn) {
                 if (isAdmin) {
                     anotherBtn.classList.remove('hidden');
-                    anotherBtn.innerHTML = `<i class="fa-solid fa-rotate-right mr-1.5"></i>もう1パック開封（管理者：無限）`;
+                    anotherBtn.innerHTML = `<i class="fa-solid fa-rotate-right mr-1"></i>もう1パック（無限）`;
                 } else if (rem > 0) {
                     anotherBtn.classList.remove('hidden');
-                    anotherBtn.innerHTML = `<i class="fa-solid fa-rotate-right mr-1.5"></i>もう1パック開封（残り ${rem} 回）`;
+                    anotherBtn.innerHTML = `<i class="fa-solid fa-rotate-right mr-1"></i>もう1パック（残${rem}）`;
                 } else {
                     anotherBtn.classList.add('hidden');
                 }
@@ -1780,13 +1806,12 @@
             const cards = gameState.isAdmin
                 ? [...gameState.allCards]
                 : gameState.allCards.filter(c => !c.isExclusive);
-            const tiers = [
+            return [
                 { key: 'N', label: '〜2500', weight: 60, pct: 60, cards: cards.filter(c => c.power <= 2500) },
                 { key: 'SR', label: '2501〜5000', weight: 30, pct: 30, cards: cards.filter(c => c.power > 2500 && c.power <= 5000) },
                 { key: 'SSR', label: '5001〜9000', weight: 7, pct: 7, cards: cards.filter(c => c.power > 5000 && c.power <= 9000) },
                 { key: 'UR', label: '9001〜', weight: 3, pct: 3, cards: cards.filter(c => c.power > 9000) }
             ];
-            return tiers;
         }
 
         function getSecureRandom01() {
@@ -1803,7 +1828,6 @@
             const allAvailable = tiers.flatMap(t => t.cards);
             if (allAvailable.length === 0) return null;
 
-            // 厳密に 60% / 30% / 7% / 3%（合計100%）で抽選
             const roll = getSecureRandom01() * 100;
             let targetKey = 'N';
             if (roll < 60) targetKey = 'N';
@@ -1813,7 +1837,6 @@
 
             let chosenTier = tiers.find(t => t.key === targetKey);
 
-            // 該当ランクに未登録の戦力帯を引いた場合は、高レアへ繰り上げず必ず通常枠（〜2500）へ落とす
             if (!chosenTier || chosenTier.cards.length === 0) {
                 const normalTier = tiers.find(t => t.key === 'N' && t.cards.length > 0);
                 if (normalTier) {
@@ -1842,8 +1865,8 @@
                     'UR': 'bg-amber-50 text-amber-950 border-amber-300'
                 };
                 probBadgesEl.innerHTML = tiers.map(t => `
-                    <span class="${badgeColors[t.key]} border px-2 py-0.5 rounded-lg">
-                        戦力${t.label}: <strong class="font-num">${t.pct}%</strong>${t.cards.length === 0 ? '<span class="text-[9px] text-slate-400 ml-0.5">(未登録)</span>' : ''}
+                    <span class="${badgeColors[t.key]} border px-1.5 py-0.5 rounded-md whitespace-nowrap">
+                        ${t.label}:<strong class="font-num ml-0.5">${t.pct}%</strong>
                     </span>
                 `).join('');
             }
@@ -1968,8 +1991,8 @@
             if (progressPill) progressPill.textContent = `CARD ${idx + 1} / ${cards.length}`;
             if (toggleBtn) {
                 toggleBtn.innerHTML = gameState.pack.gridMode
-                    ? `<i class="fa-solid fa-layer-group text-indigo-600 mr-1"></i>スワイプ表示に戻す`
-                    : `<i class="fa-solid fa-grip text-indigo-600 mr-1"></i>5枚まとめて見る`;
+                    ? `<i class="fa-solid fa-layer-group text-indigo-600 mr-1"></i>スワイプ表示`
+                    : `<i class="fa-solid fa-grip text-indigo-600 mr-1"></i>一覧表示`;
             }
 
             if (dotsRow) {
@@ -1988,8 +2011,8 @@
                     gridContainer.innerHTML = cards.map((card, i) => {
                         const rarity = getCardRarityBadge(card.power);
                         return `
-                            <div onclick="openCardDetailModal('${card.id}')" class="w-full max-w-[175px] h-56 sm:h-64 animate-card-pop cursor-pointer relative" style="animation-delay: ${i * 60}ms">
-                                <span class="absolute -top-2 left-2 z-20 ${rarity.cls} font-num font-bold text-[10px] px-2 py-0.5 rounded-full shadow">
+                            <div onclick="openCardDetailModal('${card.id}')" class="w-full max-w-[165px] h-52 sm:h-64 animate-card-pop cursor-pointer relative" style="animation-delay: ${i * 60}ms">
+                                <span class="absolute -top-2 left-2 z-20 ${rarity.cls} font-num font-bold text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full shadow">
                                     ${rarity.label}
                                 </span>
                                 ${buildFullCardHtml(card, { extraCls: 'w-full h-full', auraCls: rarity.aura, artSize: 'md' })}
@@ -2010,14 +2033,13 @@
 
             if (!stackContainer) return;
 
-            // 縦に連なるカードスタック描画
             let html = '';
             for (let i = cards.length - 1; i >= idx; i--) {
                 const offset = i - idx;
                 if (offset > 3) continue;
                 const card = cards[i];
                 const rarity = getCardRarityBadge(card.power);
-                const translateY = offset * 14;
+                const translateY = offset * 12;
                 const scale = 1 - offset * 0.045;
                 const brightness = 1 - offset * 0.06;
                 const zIndex = 20 - offset;
@@ -2027,10 +2049,10 @@
                     <div data-stack-top="${isTop ? '1' : '0'}"
                          class="swipe-stack-card absolute inset-0 ${isTop ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'}"
                          style="z-index: ${zIndex}; transform: translate3d(0, ${translateY}px, 0) scale(${scale}); filter: brightness(${brightness});">
-                        <span class="absolute -top-2.5 left-3 z-20 ${rarity.cls} font-num font-bold text-xs px-2.5 py-0.5 rounded-full shadow-md">
+                        <span class="absolute -top-2.5 left-2.5 z-20 ${rarity.cls} font-num font-bold text-[10px] sm:text-xs px-2 py-0.5 rounded-full shadow-md whitespace-nowrap">
                             ${i + 1}枚目 ・ ${rarity.label}
                         </span>
-                        <span class="absolute -top-2.5 right-3 z-20 bg-slate-900 text-cyan-300 font-bold text-[10px] px-2 py-0.5 rounded-full shadow">
+                        <span class="absolute -top-2.5 right-2.5 z-20 bg-slate-900 text-cyan-300 font-bold text-[10px] px-2 py-0.5 rounded-full shadow whitespace-nowrap">
                             所持 ×${gameState.ownedCounts[card.id] || 1}
                         </span>
                         ${buildFullCardHtml(card, { extraCls: 'w-full h-full', auraCls: rarity.aura, artSize: 'lg', showDesc: true })}
@@ -2069,7 +2091,7 @@
                 cardEl.classList.remove('is-dragging');
                 try { cardEl.releasePointerCapture(e.pointerId); } catch (err) {}
 
-                const threshold = 55;
+                const threshold = 50;
                 if (currentX < -threshold && gameState.pack.currentIndex < gameState.pack.lastPulled.length - 1) {
                     cardEl.style.transform = 'translate3d(-340px, 20px, 0) rotate(-18deg)';
                     cardEl.style.opacity = '0';
@@ -2090,7 +2112,7 @@
         }
 
         // ==========================================
-        // 5. デッキ編成画面（最大7枚・合計戦闘力2500以下）
+        // 5. デッキ編成画面（最大7枚・合計戦闘力25000以下）
         // ==========================================
         window.renderDeckBuilder = function() {
             const deckCards = getDeckCards();
@@ -2107,15 +2129,14 @@
             if (powerText) {
                 powerText.textContent = String(totalPower);
                 powerText.className = totalPower > MAX_DECK_POWER
-                    ? 'font-num text-lg text-rose-600'
-                    : 'font-num text-lg text-emerald-600';
+                    ? 'font-num text-base sm:text-lg text-rose-600'
+                    : 'font-num text-base sm:text-lg text-emerald-600';
             }
             if (powerMeter) {
                 const pct = Math.min(100, Math.round((totalPower / MAX_DECK_POWER) * 100));
                 powerMeter.style.width = `${pct}%`;
             }
 
-            // 7枚スロット描画
             if (slotsRow) {
                 let slotsHtml = '';
                 for (let i = 0; i < MAX_DECK_CARDS; i++) {
@@ -2123,25 +2144,25 @@
                     if (c) {
                         const meta = ATTR_META[c.attr] || ATTR_META['ゲーム'];
                         slotsHtml += `
-                            <div onclick="removeDeckSlot(${i})" title="タップで外す" class="relative rounded-xl bg-white border border-slate-300 shadow-sm p-1.5 flex flex-col items-center justify-between h-24 sm:h-28 cursor-pointer hover:border-rose-400 group">
-                                <span class="w-full flex justify-between items-center text-[9px] font-black">
+                            <div onclick="removeDeckSlot(${i})" title="タップで外す" class="relative rounded-xl bg-white border border-slate-300 shadow-sm p-1 flex flex-col items-center justify-between h-20 sm:h-28 cursor-pointer hover:border-rose-400 group overflow-hidden">
+                                <span class="w-full flex justify-between items-center text-[8px] sm:text-[9px] font-black">
                                     <span>${meta.icon}</span>
                                     <span class="bg-slate-900 text-amber-300 font-num px-1 rounded">${c.power}</span>
                                 </span>
-                                <div class="w-full h-11 sm:h-14 rounded-lg ${meta.artBg} flex items-center justify-center overflow-hidden my-0.5">
+                                <div class="w-full h-9 sm:h-14 rounded-lg ${meta.artBg} flex items-center justify-center overflow-hidden my-0.5">
                                     ${renderCardArtwork(c, 'sm')}
                                 </div>
-                                <div class="w-full text-[9px] sm:text-[10px] font-black text-slate-900 truncate text-center">${escapeHTML(c.name)}</div>
-                                <div class="hidden group-hover:flex absolute inset-0 bg-rose-600/85 text-white rounded-xl items-center justify-center text-xs font-black">
+                                <div class="w-full text-[8px] sm:text-[10px] font-black text-slate-900 truncate text-center">${escapeHTML(c.name)}</div>
+                                <div class="hidden group-hover:flex absolute inset-0 bg-rose-600/85 text-white rounded-xl items-center justify-center text-[10px] sm:text-xs font-black">
                                     外す
                                 </div>
                             </div>
                         `;
                     } else {
                         slotsHtml += `
-                            <div class="glass-card-slot rounded-xl h-24 sm:h-28 flex flex-col items-center justify-center text-slate-400">
-                                <span class="font-num font-bold text-xs">${i + 1}</span>
-                                <span class="text-[9px] font-bold">空き</span>
+                            <div class="glass-card-slot rounded-xl h-20 sm:h-28 flex flex-col items-center justify-center text-slate-400">
+                                <span class="font-num font-bold text-[11px] sm:text-xs">${i + 1}</span>
+                                <span class="text-[8px] sm:text-[9px] font-bold">空き</span>
                             </div>
                         `;
                     }
@@ -2156,13 +2177,11 @@
                 return;
             }
 
-            // 現在のデッキ内の各カード使用数カウント
             const usedCounts = {};
             gameState.deckCardIds.forEach(id => {
                 usedCounts[id] = (usedCounts[id] || 0) + 1;
             });
 
-            // 所持しているカードを優先表示（所持0枚のカードも状態表示）
             let pool = [...gameState.allCards];
             if (attrFilter !== 'ALL') {
                 pool = pool.filter(c => c.attr === attrFilter);
@@ -2176,9 +2195,9 @@
 
             const totalOwnedAny = Object.values(gameState.ownedCounts).reduce((s, v) => s + v, 0);
             const hintBanner = totalOwnedAny === 0 ? `
-                <div class="col-span-full bg-amber-50 border border-amber-300 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-black text-amber-950">まだパックからカードを引いていません！まずは1日2パック無料のパック開封でカードを手に入れよう！</span>
-                    <button onclick="switchScreen('pack')" class="bg-amber-500 hover:bg-amber-600 text-white font-black text-xs px-3.5 py-1.5 rounded-xl cursor-pointer">パック開封へ行く</button>
+                <div class="col-span-full bg-amber-50 border border-amber-300 rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-black text-amber-950">まだカードを持っていません！パック開封でカードを集めよう！</span>
+                    <button onclick="switchScreen('pack')" class="bg-amber-500 hover:bg-amber-600 text-white font-black text-xs px-3 py-1 rounded-xl cursor-pointer">パック開封へ</button>
                 </div>
             ` : '';
 
@@ -2190,18 +2209,18 @@
                 const noStock = owned <= used;
                 const disabled = overPower || isFull || noStock;
 
-                let statusLabel = `所持 ${owned}枚 (使用中 ${used})`;
-                if (owned === 0) statusLabel = card.isExclusive ? '管理者専用カード' : '未所持（パックで入手）';
-                else if (noStock) statusLabel = `上限まで投入済 (${used}/${owned})`;
-                else if (overPower) statusLabel = `戦闘力${MAX_DECK_POWER}超過`;
+                let statusLabel = `所持 ${owned}枚 (使用 ${used})`;
+                if (owned === 0) statusLabel = card.isExclusive ? '専用カード' : '未所持（パック）';
+                else if (noStock) statusLabel = `投入済 (${used}/${owned})`;
+                else if (overPower) statusLabel = `25000超過`;
 
                 return `
                     <div onclick="${disabled ? '' : `addCardToDeck('${card.id}')`}"
                          class="relative rounded-2xl transition ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:-translate-y-0.5'}">
-                        <div class="h-48 sm:h-52">
+                        <div class="h-44 sm:h-52">
                             ${buildFullCardHtml(card, { extraCls: 'w-full h-full', artSize: 'sm' })}
                         </div>
-                        <div class="mt-1 text-center text-[10px] font-black ${owned > 0 && !overPower ? 'text-indigo-700' : 'text-slate-500'}">
+                        <div class="mt-1 text-center text-[10px] font-black truncate ${owned > 0 && !overPower ? 'text-indigo-700' : 'text-slate-500'}">
                             ${statusLabel}
                         </div>
                     </div>
@@ -2265,7 +2284,6 @@
                 return;
             }
 
-            // 戦闘力バランス良く最大7枚・2500以下になるよう自動選択
             ownedPool.sort(() => Math.random() - 0.5);
             const chosen = [];
             let sum = 0;
@@ -2297,13 +2315,13 @@
                 tabOwned?.classList.remove('text-slate-600');
                 tabAll?.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
                 tabAll?.classList.add('text-slate-600');
-                if (heading) heading.textContent = '持っているカードコレクション';
+                if (heading) heading.textContent = '持っているカード';
             } else {
                 tabAll?.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
                 tabAll?.classList.remove('text-slate-600');
                 tabOwned?.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
                 tabOwned?.classList.add('text-slate-600');
-                if (heading) heading.textContent = '全収録カード図鑑（HP＋オンライン）';
+                if (heading) heading.textContent = '全カード図鑑';
             }
             renderCardsScreen();
         };
@@ -2317,7 +2335,7 @@
             const totalCopies = Object.values(gameState.ownedCounts).reduce((s, n) => s + n, 0);
 
             if (summary) {
-                summary.textContent = `所持種類: ${ownedSpecies.length} / ${gameState.allCards.length} 種（合計所持枚数: ${totalCopies} 枚）`;
+                summary.textContent = `所持 ${ownedSpecies.length} / ${gameState.allCards.length} 種（計 ${totalCopies} 枚）`;
             }
 
             if (!grid) return;
@@ -2349,16 +2367,16 @@
                 const isUnowned = ownedCount === 0;
                 const isOnlineExclusive = card.source === 'ONLINE';
                 const leftBadgeHtml = card.isExclusive
-                    ? `<span class="absolute -top-2 left-2 z-20 bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold text-[9px] px-2 py-0.5 rounded-full shadow">専用カード</span>`
+                    ? `<span class="absolute -top-2 left-2 z-20 bg-gradient-to-r from-amber-500 to-rose-500 text-white font-bold text-[9px] px-2 py-0.5 rounded-full shadow">専用</span>`
                     : (isOnlineExclusive
-                        ? `<span class="absolute -top-2 left-2 z-20 bg-indigo-600 text-white font-bold text-[9px] px-2 py-0.5 rounded-full shadow">ONLINE限定</span>`
+                        ? `<span class="absolute -top-2 left-2 z-20 bg-indigo-600 text-white font-bold text-[9px] px-2 py-0.5 rounded-full shadow">限定</span>`
                         : '');
 
                 return `
                     <div class="flex flex-col justify-between">
-                        <div onclick="openCardDetailModal('${card.id}')" class="relative h-56 sm:h-60 cursor-pointer ${isUnowned ? 'opacity-55 grayscale' : ''}">
+                        <div onclick="openCardDetailModal('${card.id}')" class="relative h-48 sm:h-60 cursor-pointer ${isUnowned ? 'opacity-55 grayscale' : ''}">
                             <span class="absolute -top-2 right-2 z-20 ${ownedCount > 0 ? 'bg-slate-900 text-cyan-300' : 'bg-slate-400 text-white'} font-num font-bold text-[10px] px-2 py-0.5 rounded-full shadow">
-                                ${ownedCount > 0 ? `所持 ×${ownedCount}` : '未所持'}
+                                ${ownedCount > 0 ? `×${ownedCount}` : '未所持'}
                             </span>
                             ${leftBadgeHtml}
                             ${buildFullCardHtml(card, { extraCls: 'w-full h-full', artSize: 'md' })}
@@ -2387,7 +2405,7 @@
             const body = document.getElementById('card-detail-body');
             if (!body) return;
             body.innerHTML = `
-                <div class="w-full h-96">
+                <div class="w-full h-80 sm:h-96">
                     ${buildFullCardHtml(card, { extraCls: 'w-full h-full', artSize: 'lg', showDesc: true })}
                 </div>
             `;
@@ -2953,9 +2971,9 @@
         // ==========================================
         function buildCardBackHtml() {
             return `
-                <div class="card-back-design w-full h-full rounded-[18px] flex flex-col items-center justify-center text-white p-2.5 relative overflow-hidden">
-                    <div class="w-full h-full rounded-[13px] border border-cyan-400/35 flex flex-col items-center justify-center relative">
-                        <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_0_12px_rgba(56,189,248,0.45)]" fill="none">
+                <div class="card-back-design w-full h-full rounded-[16px] flex flex-col items-center justify-center text-white p-2 relative overflow-hidden">
+                    <div class="w-full h-full rounded-[12px] border border-cyan-400/35 flex flex-col items-center justify-center relative">
+                        <svg viewBox="0 0 120 120" class="w-16 h-16 sm:w-24 sm:h-24 drop-shadow-[0_0_12px_rgba(56,189,248,0.45)]" fill="none">
                             <circle cx="60" cy="60" r="48" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
                             <circle cx="60" cy="60" r="36" stroke="#fbbf24" stroke-width="1.5"/>
                             <polygon points="60,16 98,82 22,82" stroke="#38bdf8" stroke-width="1.5" fill="rgba(56,189,248,0.08)"/>
@@ -2963,7 +2981,7 @@
                             <circle cx="60" cy="60" r="10" fill="#0f172a" stroke="#fde047" stroke-width="2"/>
                             <circle cx="60" cy="60" r="4" fill="#38bdf8"/>
                         </svg>
-                        <span class="mt-1 font-num font-bold text-[9px] tracking-[0.22em] text-cyan-200/80">PACHIMON TCG</span>
+                        <span class="mt-1 font-num font-bold text-[8px] sm:text-[9px] tracking-[0.2em] text-cyan-200/80">PACHIMON</span>
                     </div>
                 </div>
             `;
@@ -2991,14 +3009,13 @@
             const actionBar = document.getElementById('battle-action-bar');
             const handRow = document.getElementById('battle-hand-row');
 
-            // 手札描画
             if (handRow) {
                 handRow.innerHTML = b.myHand.map((card, idx) => {
                     const isSelected = b.selectedHandIndex === idx;
                     const canPick = b.phase === 'SELECT';
                     return `
                         <div onclick="${canPick ? `selectBattleHandCard(${idx})` : ''}"
-                             class="shrink-0 w-24 sm:w-28 h-28 sm:h-32 transition-all ${canPick ? 'cursor-pointer hover:-translate-y-1' : 'opacity-60'} ${isSelected ? '-translate-y-2 ring-2 ring-indigo-600 rounded-2xl' : ''}">
+                             class="shrink-0 w-20 sm:w-28 h-24 sm:h-32 transition-all ${canPick ? 'cursor-pointer hover:-translate-y-1' : 'opacity-60'} ${isSelected ? '-translate-y-1.5 ring-2 ring-indigo-600 rounded-xl' : ''}">
                             ${buildFullCardHtml(card, { extraCls: 'w-full h-full', artSize: 'sm' })}
                         </div>
                     `;
@@ -3008,26 +3025,26 @@
             if (b.phase === 'SELECT') {
                 const selectedCard = b.selectedHandIndex !== null ? b.myHand[b.selectedHandIndex] : null;
                 banner.textContent = selectedCard
-                    ? `「${selectedCard.name}」を選択中！決定ボタンで裏向きセット！`
+                    ? `「${selectedCard.name}」を選択中！決定でセット！`
                     : '手札から1枚選んで裏向きにセットしよう！';
 
                 mySlot.innerHTML = selectedCard
                     ? buildCardBackHtml()
-                    : `<div class="glass-card-slot w-full h-full rounded-2xl flex items-center justify-center text-xs font-bold text-slate-400">カード未選択</div>`;
+                    : `<div class="glass-card-slot w-full h-full rounded-2xl flex items-center justify-center text-[11px] font-bold text-slate-400">未選択</div>`;
 
                 oppSlot.innerHTML = b.oppReadyInRound
                     ? buildCardBackHtml()
-                    : `<div class="glass-card-slot w-full h-full rounded-2xl flex items-center justify-center text-xs font-bold text-slate-400">相手選択中...</div>`;
+                    : `<div class="glass-card-slot w-full h-full rounded-2xl flex items-center justify-center text-[11px] font-bold text-slate-400">相手選択中</div>`;
 
                 myCalc.innerHTML = '';
                 oppCalc.innerHTML = '';
                 affArrow.textContent = '';
 
                 actionBar.innerHTML = selectedCard
-                    ? `<button onclick="confirmSetCardFaceDown()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-black text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow-md transition cursor-pointer">
-                           <i class="fa-solid fa-eye-slash mr-1.5"></i>裏向きで決定する！
+                    ? `<button onclick="confirmSetCardFaceDown()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-heading font-black text-xs sm:text-sm px-5 py-2 rounded-xl shadow-md transition cursor-pointer whitespace-nowrap">
+                           <i class="fa-solid fa-eye-slash mr-1.5"></i>裏向きで決定！
                        </button>`
-                    : `<span class="text-xs font-bold text-slate-500">下のカードをタップして選択してください</span>`;
+                    : `<span class="text-[11px] font-bold text-slate-500">下のカードをタップして選択</span>`;
             } else if (b.phase === 'WAITING_OPP') {
                 banner.textContent = '相手がカードを選ぶのを待っています...';
                 mySlot.innerHTML = buildCardBackHtml();
@@ -3142,7 +3159,6 @@
             banner.textContent = 'オープン！！';
             actionBar.innerHTML = '';
 
-            // 同時3Dフリップ実行
             requestAnimationFrame(() => {
                 setTimeout(() => {
                     document.getElementById('flip-my-inner')?.classList.add('is-flipped');
@@ -3152,38 +3168,38 @@
 
             setTimeout(() => {
                 const myMultBadge = matchup.myMult === 1.25
-                    ? `<span class="text-rose-600 font-black ml-1">(×1.25 有利!)</span>`
-                    : (matchup.myMult === 0.75 ? `<span class="text-blue-600 font-black ml-1">(×0.75 不利)</span>` : '');
+                    ? `<span class="text-rose-600 font-black ml-1">(×1.25)</span>`
+                    : (matchup.myMult === 0.75 ? `<span class="text-blue-600 font-black ml-1">(×0.75)</span>` : '');
                 const oppMultBadge = matchup.oppMult === 1.25
-                    ? `<span class="text-rose-600 font-black ml-1">(×1.25 有利!)</span>`
-                    : (matchup.oppMult === 0.75 ? `<span class="text-blue-600 font-black ml-1">(×0.75 不利)</span>` : '');
+                    ? `<span class="text-rose-600 font-black ml-1">(×1.25)</span>`
+                    : (matchup.oppMult === 0.75 ? `<span class="text-blue-600 font-black ml-1">(×0.75)</span>` : '');
 
-                myCalc.innerHTML = `<span class="font-num text-sm sm:text-base font-black text-slate-900">${myFinalPower}</span>${myMultBadge}`;
-                oppCalc.innerHTML = `<span class="font-num text-sm sm:text-base font-black text-slate-900">${oppFinalPower}</span>${oppMultBadge}`;
+                myCalc.innerHTML = `<span class="font-num text-xs sm:text-base font-black text-slate-900">${myFinalPower}</span>${myMultBadge}`;
+                oppCalc.innerHTML = `<span class="font-num text-xs sm:text-base font-black text-slate-900">${oppFinalPower}</span>${oppMultBadge}`;
 
                 if (matchup.relation === 'ADVANTAGE') affArrow.textContent = '有利 ▶';
                 else if (matchup.relation === 'DISADVANTAGE') affArrow.textContent = '◀ 不利';
                 else affArrow.textContent = '互角';
 
                 if (outcome === 'WIN') {
-                    banner.textContent = `ROUND ${b.round} 勝利！ (${myFinalPower} vs ${oppFinalPower})`;
+                    banner.textContent = `R${b.round} 勝利！ (${myFinalPower} vs ${oppFinalPower})`;
                     mySlot.firstElementChild?.classList.add('animate-clash-win');
                     oppSlot.firstElementChild?.classList.add('animate-clash-lose');
                 } else if (outcome === 'LOSE') {
-                    banner.textContent = `ROUND ${b.round} 敗北… (${myFinalPower} vs ${oppFinalPower})`;
+                    banner.textContent = `R${b.round} 敗北… (${myFinalPower} vs ${oppFinalPower})`;
                     oppSlot.firstElementChild?.classList.add('animate-clash-win');
                     mySlot.firstElementChild?.classList.add('animate-clash-lose');
                 } else {
-                    banner.textContent = `ROUND ${b.round} 引き分け！ (${myFinalPower} vs ${oppFinalPower})`;
+                    banner.textContent = `R${b.round} 引き分け！ (${myFinalPower} vs ${oppFinalPower})`;
                 }
 
                 const isLastRound = b.round >= b.maxRounds || b.myHand.length === 0;
                 actionBar.innerHTML = isLastRound
-                    ? `<button onclick="finishBattleMatch()" class="bg-amber-500 hover:bg-amber-600 text-white font-heading font-black text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow-md transition cursor-pointer">
+                    ? `<button onclick="finishBattleMatch()" class="bg-amber-500 hover:bg-amber-600 text-white font-heading font-black text-xs sm:text-sm px-5 py-2 rounded-xl shadow-md transition cursor-pointer whitespace-nowrap">
                            最終結果を見る！
                        </button>`
-                    : `<button onclick="proceedNextRound()" class="bg-slate-900 hover:bg-slate-800 text-white font-heading font-black text-xs sm:text-sm px-6 py-2.5 rounded-xl shadow-md transition cursor-pointer">
-                           次のラウンドへ <i class="fa-solid fa-arrow-right ml-1.5 text-cyan-300"></i>
+                    : `<button onclick="proceedNextRound()" class="bg-slate-900 hover:bg-slate-800 text-white font-heading font-black text-xs sm:text-sm px-5 py-2 rounded-xl shadow-md transition cursor-pointer whitespace-nowrap">
+                           次のラウンドへ <i class="fa-solid fa-arrow-right ml-1 text-cyan-300"></i>
                        </button>`;
             }, 680);
         }
@@ -3241,9 +3257,9 @@
                     return `
                         <div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
                             <span class="font-num font-bold text-slate-500">R${h.round}</span>
-                            <span class="font-bold truncate max-w-[100px]">${escapeHTML(h.myCard.name)} (${h.myFinalPower})</span>
+                            <span class="font-bold truncate max-w-[90px]">${escapeHTML(h.myCard.name)} (${h.myFinalPower})</span>
                             <span class="text-slate-400">vs</span>
-                            <span class="font-bold truncate max-w-[100px]">${escapeHTML(h.oppCard.name)} (${h.oppFinalPower})</span>
+                            <span class="font-bold truncate max-w-[90px]">${escapeHTML(h.oppCard.name)} (${h.oppFinalPower})</span>
                             ${tag}
                         </div>
                     `;
